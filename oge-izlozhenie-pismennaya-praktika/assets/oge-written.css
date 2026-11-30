@@ -1,0 +1,33 @@
+/* Письменные практикумы «Сжатое изложение ОГЭ» — дополнения к общему стилю oge-trainer.css */
+.hbtns{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+.prog{font-size:13px;color:var(--muted);margin:-6px 0 10px}
+.prog b{color:var(--text)}
+.text .sn,.units .sn{font-family:'Unbounded';font-size:10.5px;color:var(--muted);vertical-align:super;margin-right:2px;user-select:none}
+.text.nonum .sn{display:none}
+.ptitle{font-family:'Unbounded';font-size:15px;text-align:center;margin:0 0 10px}
+.pnum{font-family:'Unbounded';font-size:11.5px;color:var(--muted);display:block;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.brushes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.brush{appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--text);border-radius:99px;padding:8px 14px;font:600 14.5px/1.2 'Onest',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.brush i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.brush.sel{border-color:var(--text)}
+.brush:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.unit.t-lime{background:rgba(214,255,63,.2);border-bottom-color:var(--lime)}
+.unit.t-pink{background:rgba(255,109,176,.22);border-bottom-color:var(--pink);text-decoration:line-through;text-decoration-color:rgba(255,109,176,.85)}
+.unit.t-pink.nostrike{text-decoration:none}
+.unit.t-blue{background:rgba(76,201,255,.2);border-bottom-color:var(--blue)}
+.unit.t-orange{background:rgba(255,163,71,.22);border-bottom-color:var(--orange)}
+.tagsum{font-size:14px;margin-top:10px}
+.tagsum div{margin:4px 0}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.chk label{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:15px}
+.chk input{appearance:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--muted);margin:0;display:grid;place-items:center;cursor:pointer;flex:0 0 20px}
+.chk input:checked{background:var(--acc);border-color:var(--acc)}
+.chk input:checked::after{content:'✓';color:#0F0F14;font-weight:800;font-size:13px}
+.chk input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.grp{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.grp:first-of-type{border-top:0;margin-top:0}
+.grp h4{font-family:'Unbounded';font-size:13px;margin:10px 0 0;color:var(--acc)}
+.wc .ok{color:var(--lime)}.wc .low{color:var(--orange)}
+.firstv{font-size:13.5px;color:var(--muted);margin-top:4px}
+.txtbtn{white-space:nowrap}
+@media(max-width:420px){.txtbtn .lbl{display:none}}
