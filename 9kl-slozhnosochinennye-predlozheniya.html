@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сложносочинённые предложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --surface2:#efede8; --text:#22232a; --muted:#666a75; --line:#dddad3;
+  --accent:#3d5a98; --accent-soft:#e3e9f6;
+  --base1:#2f6fd0; --base2:#c2621a;
+  --soed:#1f8a70; --soed-bg:#dff2ec;
+  --prot:#c24763; --prot-bg:#f9e1e6;
+  --razd:#7553c2; --razd-bg:#ebe4f8;
+  --common:#a07a00; --common-bg:#fbf0c8;
+  --pm:#d0312d;
+  --ok:#1f8a4c; --ok-bg:#ddf3e5; --bad:#c23a3a; --bad-bg:#f9e0e0; --warn-bg:#fff4dc; --warn:#9a6500;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --surface:#1f2026; --surface2:#2a2b33; --text:#e9e9ee; --muted:#a3a6b1; --line:#363844;
+    --accent:#8aa7e8; --accent-soft:#263252;
+    --base1:#6ea4f5; --base2:#f0a060;
+    --soed:#4cc9a6; --soed-bg:#173a31; --prot:#f07c96; --prot-bg:#432029; --razd:#ae94f0; --razd-bg:#2e2546;
+    --common:#e8c34d; --common-bg:#3d3313; --pm:#ff6b66;
+    --ok:#56d08a; --ok-bg:#183a26; --bad:#ff7a7a; --bad-bg:#43201f; --warn-bg:#3a2e12; --warn:#f0c060;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); --on-accent:#10131c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171b; --surface:#1f2026; --surface2:#2a2b33; --text:#e9e9ee; --muted:#a3a6b1; --line:#363844;
+  --accent:#8aa7e8; --accent-soft:#263252;
+  --base1:#6ea4f5; --base2:#f0a060;
+  --soed:#4cc9a6; --soed-bg:#173a31; --prot:#f07c96; --prot-bg:#432029; --razd:#ae94f0; --razd-bg:#2e2546;
+  --common:#e8c34d; --common-bg:#3d3313; --pm:#ff6b66;
+  --ok:#56d08a; --ok-bg:#183a26; --bad:#ff7a7a; --bad-bg:#43201f; --warn-bg:#3a2e12; --warn:#f0c060;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); --on-accent:#10131c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700;margin-top:1.4em}
+p{margin:0 0 .9em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+code{font-family:inherit;background:var(--surface2);padding:0 .3em;border-radius:4px}
+
+/* layout */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:800;white-space:nowrap}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+.prog{flex:1;min-width:80px}
+.prog-bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--soed),var(--accent));transition:width .4s}
+.prog-txt{font-size:.75rem;color:var(--muted);margin-top:2px}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;font-size:.85rem}
+.menu-btn{display:none}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:20px 16px 60px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:.92rem;font-weight:600}
+.side nav a:hover{background:var(--surface2)}
+.side nav a.active{background:var(--accent-soft);color:var(--accent)}
+.side nav .num{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:var(--surface2);color:var(--muted)}
+.side nav a.done .num{background:var(--ok);color:#fff}
+.side nav .grp{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 10px 4px}
+main{min-width:0}
+section.page{display:none;animation:fade .25s}
+section.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:760px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.warn{border-left:4px solid var(--warn);background:var(--warn-bg);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.warn b:first-child,.note b:first-child{display:block;margin-bottom:4px}
+.trap{border:2px dashed var(--prot);background:var(--prot-bg);border-radius:16px;padding:16px 18px;margin:16px 0}
+.trap h4{color:var(--prot);margin-bottom:.4em}
+.src{font-size:.78rem;color:var(--muted)}
+
+/* sentences */
+.ex{font-family:Literata,Georgia,serif;font-size:1.12rem;line-height:2.1;margin:.3em 0}
+.exbox{background:var(--surface2);border-radius:12px;padding:10px 14px;margin:10px 0}
+.exbox .why{font-size:.9rem;color:var(--muted);line-height:1.5}
+.subj{border-bottom:2px solid var(--b);padding-bottom:1px}
+.pred{border-bottom:5px double var(--b);padding-bottom:1px}
+.b1{--b:var(--base1)} .b2{--b:var(--base2)}
+.conj{border:2px solid var(--cc,var(--accent));border-radius:999px;padding:0 .35em;font-weight:600;color:var(--cc,var(--accent))}
+.k-soed{--cc:var(--soed)} .k-prot{--cc:var(--prot)} .k-razd{--cc:var(--razd)}
+.common{background:var(--common-bg);box-shadow:inset 0 -2px 0 var(--common);border-radius:4px;padding:0 .15em}
+.pm{color:var(--pm);font-weight:800;font-size:1.25em;line-height:0}
+.bd{display:inline-block;width:3px;height:1.3em;vertical-align:-.25em;margin:0 .3em;background:repeating-linear-gradient(var(--muted) 0 4px,transparent 4px 7px);border-radius:2px}
+.slot{display:inline-block;min-width:1.6em;text-align:center;border:2px dashed var(--accent);border-radius:8px;color:var(--accent);font-weight:800;line-height:1.3;margin:0 .15em;font-family:Manrope,sans-serif;font-size:.9em}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.88rem;align-items:center}
+.legend span.it{display:inline-flex;align-items:center;gap:6px}
+.tagb{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--surface2);color:var(--muted);vertical-align:middle}
+
+/* scheme */
+.scheme{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;justify-content:center;margin:12px 0}
+.sch{border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;min-width:150px}
+.sch small{display:block;font-weight:500;font-size:.8rem;opacity:.85}
+.sch.g1{background:color-mix(in srgb,var(--base1) 15%,transparent);border:2px solid var(--base1)}
+.sch.g2{background:color-mix(in srgb,var(--base2) 15%,transparent);border:2px solid var(--base2)}
+.sch.cj{background:var(--surface2);border:2px dashed var(--muted);min-width:110px;display:flex;flex-direction:column;justify-content:center}
+.arrow{align-self:center;font-size:1.4rem;color:var(--muted)}
+
+/* union cards */
+.ucard{border-radius:16px;padding:18px;border:2px solid var(--cc);background:var(--surface)}
+.ucard h3{margin:0 0 .3em;color:var(--cc)}
+.ucard .words{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.ucard .words span{background:var(--ucbg);color:var(--cc);font-weight:700;border-radius:8px;padding:2px 10px}
+.ucard.k-soed{--ucbg:var(--soed-bg)} .ucard.k-prot{--ucbg:var(--prot-bg)} .ucard.k-razd{--ucbg:var(--razd-bg)}
+.ucard ul{padding-left:1.1em;margin:.3em 0}
+.ucard .hint{margin-top:10px;background:var(--ucbg);border-radius:10px;padding:8px 12px;font-size:.9rem}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--surface2);font-weight:700}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:14px 0}
+.ok-t{color:var(--ok);font-weight:700}
+
+/* algorithm */
+.steps{counter-reset:st;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{position:relative;padding:10px 14px 10px 52px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:25px;top:38px;height:calc(100% - 22px);border-left:2px dotted var(--line)}
+.tree{display:grid;gap:12px}
+.tnode{border:2px solid var(--accent);border-radius:14px;padding:14px 16px;background:var(--surface)}
+.tnode .q{font-weight:700;margin-bottom:10px}
+.tpath{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted)}
+.tpath span{background:var(--surface2);border-radius:99px;padding:2px 10px}
+.tres{border-radius:14px;padding:14px 16px;font-weight:600}
+
+/* buttons / quiz */
+.btn{border:none;background:var(--accent);color:var(--on-accent,#fff);border-radius:10px;padding:9px 16px;font-weight:700}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 14px;font-weight:600;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.opts.col{flex-direction:column}
+.opts.col .opt{width:100%}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.qnum{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fb{margin-top:10px;border-radius:10px;padding:10px 14px;font-size:.93rem;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb .ex{font-size:1.02rem;line-height:2}
+.scorebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;position:sticky;top:64px;z-index:5}
+.pill{background:var(--surface2);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.tab{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.tab.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.summary{border-radius:14px;padding:16px;background:var(--accent-soft);margin:12px 0}
+
+/* level 4 */
+.sent4{font-family:Literata,Georgia,serif;font-size:1.2rem;line-height:2.4;background:var(--surface2);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}
+.tok{border:none;background:transparent;border-radius:6px;padding:0 3px;font:inherit;line-height:1.6}
+.tok:not(.click){cursor:default}
+.tok.click:hover{background:var(--accent-soft)}
+.tok.pick{background:var(--accent);color:var(--on-accent,#fff)}
+.tok.miss{outline:2px dashed var(--bad);outline-offset:1px}
+.tok.extra{background:var(--bad-bg);text-decoration:line-through}
+.gap{border:none;background:transparent;width:16px;height:30px;border-radius:6px;padding:0;margin:0 1px;position:relative}
+.gap.click{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.gap.click:hover,.gap.pick{background:var(--accent)}
+.gap.good{background:var(--ok)}
+.sp{display:inline-block;width:.35em}
+.stepbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;background:var(--surface)}
+.stepline{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stepline span{width:28px;height:8px;border-radius:99px;background:var(--surface2)}
+.stepline span.cur{background:var(--accent)} .stepline span.g{background:var(--ok)} .stepline span.b{background:var(--bad)}
+
+/* test */
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.grade{font-size:3rem;font-weight:800;line-height:1}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.switch input{width:20px;height:20px;accent-color:var(--accent)}
+select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+
+/* cheat sheet */
+.cheat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:.86rem;line-height:1.45}
+.cheat .c{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cheat h4{font-size:.92rem;margin:0 0 6px;color:var(--accent)}
+.cheat ul,.cheat ol{margin:0;padding-left:1.1em}
+.cheat .wide{grid-column:span 2}
+.cheat .ex{font-size:.95rem;line-height:1.9;margin:0}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.donebtn{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.home-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.home-map a{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.home-map a:hover{border-color:var(--accent)}
+.home-map b{display:block}
+.home-map small{color:var(--muted)}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;padding-top:12px}
+  .side{position:fixed;inset:60px 0 0 0;max-height:none;background:var(--bg);z-index:30;padding:10px 16px;display:none}
+  .side.open{display:block}
+  .menu-btn{display:inline-block}
+  .grid3,.cheat{grid-template-columns:1fr}
+  .cheat .wide{grid-column:auto}
+  .scorebar{top:60px}
+}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .brand small{display:none}
+  .card{padding:14px}
+  .ex{font-size:1.04rem}
+}
+@media print{
+  .topbar,.side,.pager,.donebtn,.noprint{display:none!important}
+  .wrap{display:block;padding:0}
+  body{background:#fff}
+  .card,.cheat .c{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="iconbtn menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+    <div class="brand">ССП · 9 класс<small>интерактивное пособие</small></div>
+    <div class="prog" title="Сколько разделов отмечено как изученные">
+      <div class="prog-bar"><i id="progBar"></i></div>
+      <div class="prog-txt" id="progTxt">Изучено разделов: 0 из 11</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="Сменить тему">◐</button>
+  </div>
+</header>
+
+<div class="wrap">
+<aside class="side" id="side">
+  <nav id="nav"></nav>
+</aside>
+
+<main id="main">
+
+<!-- ============ 0. START ============ -->
+<section class="page" id="s0" data-title="Начало" data-grp="Старт">
+  <div class="kicker">Русский язык · 9 класс</div>
+  <h1>Сложносочинённые предложения</h1>
+  <p class="lead">Пособие для подготовки к контрольной. Порядок такой: сначала понятная теория, потом алгоритм, потом практика и пробная контрольная.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Как читать примеры</h3>
+    <div class="legend">
+      <span class="it"><span class="ex" style="margin:0"><span class="subj b1">подлежащее</span></span></span>
+      <span class="it"><span class="ex" style="margin:0"><span class="pred b1">сказуемое</span></span></span>
+      <span class="it">синие — <b style="color:var(--base1)">1-я основа</b>, оранжевые — <b style="color:var(--base2)">2-я основа</b></span>
+      <span class="it"><span class="conj k-soed">и</span><span class="conj k-prot">но</span><span class="conj k-razd">или</span> союз (цвет = вид союза)</span>
+      <span class="it"><span class="bd"></span> граница частей</span>
+      <span class="it"><span class="pm">,</span> знак препинания</span>
+      <span class="it"><span class="common">общий элемент</span></span>
+    </div>
+  </div>
+
+  <h3>Разделы</h3>
+  <div class="home-map" id="homeMap"></div>
+
+  <div class="note"><b>Совет</b>Проходи разделы по порядку. В конце каждого раздела нажми «Раздел изучен», тогда заполнится полоска прогресса вверху. Отметки сохраняются в этом браузере.</div>
+</section>
+
+<!-- ============ 1. WHAT ============ -->
+<section class="page" id="s1" data-title="Что такое ССП" data-grp="Теория">
+  <div class="kicker">Раздел 1</div>
+  <h2>Что такое сложносочинённое предложение</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Грамматическая основа</h3>
+      <p>Это главные члены предложения: <b>подлежащее</b> и <b>сказуемое</b> (или только один из них, если предложение односоставное).</p>
+      <p class="ex" data-mk>[s1:Ребята] [p1:пошли] в поход.</p>
+      <p class="ex" data-mk>На улице [p1:стемнело].</p>
+      <p class="src">Во втором примере подлежащего нет и быть не может. Основа состоит из одного сказуемого.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Простое и сложное</h3>
+      <p><b>Простое</b> предложение — одна грамматическая основа.</p>
+      <p><b>Сложное</b> предложение — две и более основы. Каждая основа со своими второстепенными членами образует <b>часть</b> сложного предложения.</p>
+      <p>Части связаны по смыслу и интонационно и вместе выражают одно сообщение.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Определение</h3>
+    <p style="font-size:1.08rem"><b>Сложносочинённое предложение (ССП)</b> — это сложное предложение, части которого <b>равноправны</b> и соединены <b>сочинительными союзами</b>.</p>
+    <div class="scheme">
+      <div class="sch g1">Часть 1<small>грамматическая основа № 1 + её второстепенные члены</small></div>
+      <div class="arrow">→</div>
+      <div class="sch cj">, союз<small>сочинительный</small></div>
+      <div class="arrow">→</div>
+      <div class="sch g2">Часть 2<small>грамматическая основа № 2 + её второстепенные члены</small></div>
+    </div>
+    <p class="src" style="text-align:center">Схема ССП: [ &nbsp; ], и [ &nbsp; ]. Квадратные скобки обозначают равноправные части.</p>
+  </div>
+
+  <h3>Примеры с разбором</h3>
+  <div class="exbox">
+    <p class="ex k-soed" data-mk>[s1:Солнце] [p1:скрылось] за горизонтом{,}‖{{и}} на улице [p2:стало темно].</p>
+    <p class="why">Основа 1: <i>солнце скрылось</i>. Основа 2: <i>стало темно</i> (безличная часть, подлежащего нет). Союз <b>и</b>. Схема: [ ], и [ ].</p>
+  </div>
+  <div class="exbox">
+    <p class="ex k-prot" data-mk>[s1:Ученики] [p1:писали] диктант{,}‖{{а}} [s2:учитель] медленно [p2:ходил] между рядами.</p>
+    <p class="why">Основа 1: <i>ученики писали</i>. Основа 2: <i>учитель ходил</i>. Союз <b>а</b>. Схема: [ ], а [ ].</p>
+  </div>
+  <div class="exbox">
+    <p class="ex k-prot" data-mk>[s1:Мы] долго [p1:ждали] автобус{,}‖{{но}} [s2:он] так и [p2:не пришёл].</p>
+    <p class="why">Основа 1: <i>мы ждали</i>. Основа 2: <i>он не пришёл</i>. Союз <b>но</b>. Слово «и» внутри второй части — частица, а не союз.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Почему это именно ССП?</h3>
+    <ol>
+      <li>Основ <b>две</b>, значит, предложение сложное.</li>
+      <li>Части соединены <b>сочинительным союзом</b> (и, а, но).</li>
+      <li>Части <b>равноправны</b>: ни одна не зависит от другой, от одной части нельзя задать вопрос к другой. Каждую часть можно произнести как отдельное предложение: <i>Солнце скрылось за горизонтом. На улице стало темно.</i></li>
+      <li>Союз стоит <b>между</b> частями и не входит ни в одну из них как член предложения.</li>
+    </ol>
+  </div>
+
+  <h3>Сочинительная связь и подчинительная связь</h3>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th></th><th>Сочинение (ССП)</th><th>Подчинение (СПП)</th></tr>
+    <tr><td><b>Части</b></td><td>равноправны</td><td>главная и придаточная (зависимая)</td></tr>
+    <tr><td><b>Вопрос</b></td><td>от одной части к другой задать нельзя</td><td>от главной части к придаточной задаётся вопрос</td></tr>
+    <tr><td><b>Средство связи</b></td><td>сочинительный союз: <i>и, а, но, да, или, либо, то…то…</i></td><td>подчинительный союз или союзное слово: <i>что, когда, потому что, если, который…</i></td></tr>
+    <tr><td><b>Пример</b></td><td class="ex" style="font-size:1rem">Прозвенел звонок, и урок начался.</td><td class="ex" style="font-size:1rem">Когда прозвенел звонок, урок начался.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 2. UNIONS ============ -->
+<section class="page" id="s2" data-title="Виды союзов" data-grp="Теория">
+  <div class="kicker">Раздел 2</div>
+  <h2>Виды сочинительных союзов</h2>
+  <p class="lead">В школьном курсе выделяют три основные группы. По виду союза определяют смысловые отношения между частями.</p>
+
+  <div class="grid3">
+    <div class="ucard k-soed">
+      <h3>Соединительные</h3>
+      <div class="words"><span>и</span><span>да (= и)</span><span>ни…ни</span></div>
+      <b>Значения:</b>
+      <ul>
+        <li>одновременность событий</li>
+        <li>последовательность событий</li>
+        <li>следствие, результат</li>
+        <li>перечисление (часто с повторяющимися <i>и…и, ни…ни</i>)</li>
+      </ul>
+      <p class="ex k-soed" data-mk>Ярко [p1:светило] [s1:солнце]{,} {{и}} весело [p2:пели] [s2:птицы].</p>
+      <p class="src">одновременность</p>
+      <p class="ex k-soed" data-mk>[p1:Сверкнула] [s1:молния]{,} {{и}} [p2:загремел] [s2:гром].</p>
+      <p class="src">последовательность</p>
+      <p class="ex k-soed" data-mk>{{Ни}} [s1:ветер] [p1:не шумел]{,} {{ни}} [s2:птицы] [p2:не пели].</p>
+      <p class="src">перечисление (с отрицанием)</p>
+      <div class="hint">💡 <b>Соединяю = добавляю:</b> «и это было, и это».</div>
+    </div>
+    <div class="ucard k-prot">
+      <h3>Противительные</h3>
+      <div class="words"><span>а</span><span>но</span><span>да (= но)</span><span>однако</span><span>зато</span></div>
+      <b>Значения:</b>
+      <ul>
+        <li>противопоставление</li>
+        <li>сопоставление (сравнение двух фактов)</li>
+        <li>несоответствие ожидаемому</li>
+      </ul>
+      <p class="ex k-prot" data-mk>[s1:Я] [p1:позвонил] другу{,} {{но}} его [p2:не оказалось] дома.</p>
+      <p class="src">противопоставление, несоответствие ожиданию</p>
+      <p class="ex k-prot" data-mk>[s1:Брат] [p1:любит] футбол{,} {{а}} [s2:сестра] [p2:увлекается] теннисом.</p>
+      <p class="src">сопоставление</p>
+      <p class="ex k-prot" data-mk>[s1:Работа] [p1:была трудной]{,} {{зато}} [s2:результат] [p2:порадовал] всех.</p>
+      <p class="src">противопоставление: «плохо, но есть и хорошее»</p>
+      <div class="hint">💡 <b>Противлюсь = спорю:</b> «это так, <i>а / но</i> вот это иначе».</div>
+    </div>
+    <div class="ucard k-razd">
+      <h3>Разделительные</h3>
+      <div class="words"><span>или</span><span>либо</span><span>то…то</span><span>не то…не то</span><span>то ли…то ли</span></div>
+      <b>Значения:</b>
+      <ul>
+        <li>взаимоисключение, выбор (<i>или, либо</i>)</li>
+        <li>чередование (<i>то…то</i>)</li>
+        <li>неуверенность, предположение (<i>не то…не то, то ли…то ли</i>)</li>
+      </ul>
+      <p class="ex k-razd" data-mk>{{Либо}} [s1:ты] [p1:извинишься] перед ним{,} {{либо}} [s2:он] [p2:обидится] надолго.</p>
+      <p class="src">взаимоисключение</p>
+      <p class="ex k-razd" data-mk>{{То}} [s1:солнце] [p1:выглянет]{,} {{то}} снова [p2:польёт] [s2:дождь].</p>
+      <p class="src">чередование</p>
+      <p class="ex k-razd" data-mk>{{Не то}} [p1:шёл] [s1:дождь]{,} {{не то}} [p2:падал] [s2:снег].</p>
+      <p class="src">неуверенность</p>
+      <div class="hint">💡 <b>Разделяю = выбираю:</b> «или одно, или другое, или по очереди».</div>
+    </div>
+  </div>
+
+  <div class="trap" style="border-color:var(--warn);background:var(--warn-bg)">
+    <h4 style="color:var(--warn)">⚠ Обрати внимание!</h4>
+    <p><b>1. Союз «да» бывает разным.</b> Попробуй заменить его:</p>
+    <div class="grid2">
+      <div class="exbox" style="margin:0"><p class="ex k-soed" data-mk>[p1:Дул] холодный [s1:ветер]{,} {{да}} [p2:моросил] мелкий [s2:дождь].</p><p class="why">Заменяется на <b>и</b>: «дул ветер, и моросил дождь». Значит, <b>соединительный</b>.</p></div>
+      <div class="exbox" style="margin:0"><p class="ex k-prot" data-mk>[s1:Мы] долго [p1:стучали]{,} {{да}} [s2:никто] нам [p2:не открыл].</p><p class="why">Заменяется на <b>но</b>: «стучали, но никто не открыл». Значит, <b>противительный</b>.</p></div>
+    </div>
+    <p style="margin-top:12px"><b>2. Союз ещё не означает ССП.</b> Сочинительные союзы соединяют и <b>однородные члены</b> внутри простого предложения:</p>
+    <p class="ex" data-mk>[s1:Брат] {{и}} [s1:сестра] [p1:пошли] в библиотеку.</p>
+    <p class="why" style="color:var(--muted);font-size:.92rem">Здесь одна основа (<i>брат и сестра пошли</i>), «и» соединяет однородные подлежащие. Это простое предложение. Сначала всегда считаем основы.</p>
+    <p style="margin-top:12px"><b>3. «И» бывает частицей:</b> <i>«он так <u>и</u> не пришёл»</i>. Частица ничего не соединяет, она усиливает.</p>
+    <p style="margin-top:12px"><b>4. Слова «тоже» и «также».</b> Во многих школьных учебниках их относят к соединительным союзам. В справочнике Д. Э. Розенталя они названы <b>присоединительными</b> (вместе с <i>да и, и притом</i>). На контрольной используй классификацию своего учебника. В заданиях этого пособия «тоже/также» не используются, чтобы ответ был однозначным.</p>
+  </div>
+</section>
+
+<!-- ============ 3. ALGORITHM ============ -->
+<section class="page" id="s3" data-title="Алгоритм" data-grp="Теория">
+  <div class="kicker">Раздел 3</div>
+  <h2>Как определить ССП: пошаговый алгоритм</h2>
+  <div class="grid2">
+    <div>
+      <ol class="steps">
+        <li><b>Найди все грамматические основы.</b> Сначала сказуемые, потом подлежащие к ним.</li>
+        <li><b>Посчитай основы.</b> Одна основа значит простое предложение. Две и больше значит сложное.</li>
+        <li><b>Найди границы частей.</b> Каждая основа со своими второстепенными членами образует одну часть.</li>
+        <li><b>Определи средство связи:</b> союз, союзное слово или только интонация.</li>
+        <li><b>Проверь союз:</b> сочинительный (и, а, но, или…) или подчинительный (что, когда, если…).</li>
+        <li><b>Проверь равноправие:</b> можно ли от одной части задать вопрос к другой?</li>
+        <li><b>Вывод:</b> ≥ 2 основ + сочинительный союз + равноправные части = <b>ССП</b>.</li>
+      </ol>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">Интерактивная блок-схема</h3>
+      <p class="src">Возьми любое предложение и пройди по схеме, отвечая на вопросы.</p>
+      <div id="tree"></div>
+    </div>
+  </div>
+
+  <div class="trap">
+    <h4>⚠ Не путай количество основ с количеством сказуемых!</h4>
+    <p>Если у нескольких сказуемых <b>одно общее подлежащее</b>, это <b>однородные сказуемые</b> в простом предложении. Чтобы получилось ССП, у второй части должна быть <b>своя</b> основа.</p>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>ССП (две основы)</th><th>Простое (одна основа, однородные сказуемые)</th></tr>
+    <tr>
+      <td><p class="ex k-soed" data-mk>[s1:Солнце] [p1:скрылось] за горизонтом{,}‖{{и}} на улице [p2:стало темно].</p><span class="src">1) солнце скрылось; 2) стало темно</span></td>
+      <td><p class="ex k-soed" data-mk>[s1:Солнце] [p1:опустилось] к горизонту {{и}} постепенно [p1:скрылось].</p><span class="src">одна основа: солнце опустилось и скрылось</span></td>
+    </tr>
+    <tr>
+      <td><p class="ex k-soed" data-mk>[s1:Дождь] [p1:закончился]{,}‖{{и}} [s2:мы] [p2:вышли] на прогулку.</p><span class="src">1) дождь закончился; 2) мы вышли</span></td>
+      <td><p class="ex k-soed" data-mk>[s1:Мы] [p1:дождались] конца дождя {{и}} [p1:вышли] на прогулку.</p><span class="src">одна основа: мы дождались и вышли</span></td>
+    </tr>
+    <tr>
+      <td><p class="ex k-prot" data-mk>[s1:Брат] [p1:читал]{,}‖{{а}} [s2:сестра] [p2:рисовала].</p><span class="src">1) брат читал; 2) сестра рисовала</span></td>
+      <td><p class="ex k-prot" data-mk>[s1:Брат] [p1:не читал]{,} {{а}} [p1:рисовал].</p><span class="src">одна основа. Запятая стоит, потому что однородные члены соединены союзом «а». <b>Запятая сама по себе не значит, что предложение сложное!</b></span></td>
+    </tr>
+  </table></div>
+</section>
+
+<!-- ============ 4. PUNCTUATION ============ -->
+<section class="page" id="s4" data-title="Пунктуация в ССП" data-grp="Теория">
+  <div class="kicker">Раздел 4 · самый важный</div>
+  <h2>Пунктуация в ССП</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0">Основное правило</h3>
+    <p style="font-size:1.08rem">Между частями ССП, соединёнными сочинительными союзами, <b>ставится запятая</b>. Она стоит <b>перед союзом</b> (перед вторым и следующими союзами, если союз повторяется).</p>
+    <div class="exbox"><p class="ex k-soed" data-mk>[s1:Ветер] [p1:усилился]{,}‖{{и}} [p2:пошёл] [s2:дождь].</p></div>
+    <div class="exbox"><p class="ex k-prot" data-mk>[s1:Я] [p1:позвонил] другу{,}‖{{но}} его [p2:не оказалось] дома.</p></div>
+    <div class="exbox"><p class="ex k-razd" data-mk>{{То}} [s1:ветер] [p1:стихал]{,}‖{{то}} снова [p2:начинался] [s2:дождь].</p><p class="why">При повторяющемся союзе запятая ставится перед вторым и следующими союзами.</p></div>
+    <p><b>Почему запятая?</b> Запятая показывает, где заканчивается одна основа со своими словами и начинается другая. Части ССП — это два самостоятельных сообщения.</p>
+    <p class="src">Источник: Д. Э. Розенталь, § 30, п. 1; Правила 1956 г., § 136–137.</p>
+  </div>
+
+  <h3>Когда запятая между частями ССП НЕ ставится</h3>
+  <div class="note"><b>Главное условие</b>Исключения действуют только при <b>одиночных</b> союзах <b>и, да (= и), или, либо</b>. При противительных союзах (<i>а, но, однако, зато, да = но</i>) и при <b>повторяющихся</b> союзах (<i>и…и, или…или</i>) запятая ставится всегда.</div>
+
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <span class="tagb">Случай 1</span>
+      <h3 style="margin-top:.4em">Общий второстепенный член</h3>
+      <p>Если второстепенный член относится <b>к обеим</b> частям сразу, части объединены им, и запятой нет.</p>
+      <p class="ex k-soed" data-mk>((Вскоре после восхода)) [p1:набежала] [s1:туча]‖{{и}} [p2:брызнул] короткий [s2:дождь].</p>
+      <p class="src">А. С. Пушкин, пример из справочника Розенталя. «Вскоре после восхода» набежала туча и «вскоре после восхода» брызнул дождь.</p>
+      <p class="ex k-soed" data-mk>((В июне)) [p1:зацвели] [s1:липы]‖{{и}} [s2:город] [p2:наполнился] медовым запахом.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tagb">Случай 2</span>
+      <h3 style="margin-top:.4em">Общая придаточная часть</h3>
+      <p>Если одно придаточное относится к обеим частям ССП, запятая между этими частями не ставится. Запятая после придаточного при этом остаётся.</p>
+      <p class="ex k-soed" data-mk>((Когда взошло солнце)){,} [s1:туман] [p1:рассеялся]‖{{и}} [p2:заблестела] [s2:роса].</p>
+      <p class="src">Когда взошло солнце → туман рассеялся; когда взошло солнце → заблестела роса.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tagb">Случай 3</span>
+      <h3 style="margin-top:.4em">Общее вводное слово</h3>
+      <p>Вводное слово, сочетание или предложение относится ко всему ССП.</p>
+      <p class="ex k-soed" data-mk>((Короче говоря)){,} [s1:экзамены] [p1:кончились]‖{{и}} [p2:начались] [s2:каникулы].</p>
+      <p class="src">Пример из справочника Розенталя. Вводное слово выделяется запятой, а между частями запятой нет.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tagb">Случай 4</span>
+      <h3 style="margin-top:.4em">Обе части — вопросительные</h3>
+      <p>Если в состав ССП входят вопросительные предложения, запятая перед соединительным или разделительным союзом не ставится. Общий элемент — вопросительная интонация.</p>
+      <p class="ex k-soed" data-mk>Когда [p1:начнутся] [s1:каникулы]‖{{и}} куда [p2:поедет] твоя [s2:семья]((?))</p>
+      <p class="ex k-razd" data-mk>[s1:Вы] [p1:придёте] ко мне‖{{или}} мне [p2:прийти] к вам((?))</p>
+      <p class="src">Второй пример взят из справочника Розенталя.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tagb">Случай 5</span>
+      <h3 style="margin-top:.4em">Обе части — восклицательные</h3>
+      <p class="ex k-soed" data-mk>Как [s1:он] [p1:смешон]‖{{и}} как [p2:глупы] его [s2:выходки]((!))</p>
+      <p class="src">Пример из справочника Розенталя. Общий элемент — восклицательная интонация.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tagb">Случай 6</span>
+      <h3 style="margin-top:.4em">Обе части — побудительные</h3>
+      <p class="ex k-soed" data-mk>[p1:Пусть кончится] [s1:холод]‖{{и}} [p2:наступит] [s2:тепло]((!))</p>
+      <p class="src">Пример из справочника Розенталя. Обе части побудительные: «пусть кончится холод» и «(пусть) наступит тепло». Перед «и» запятая не ставится.</p>
+    </div>
+  </div>
+  <p class="src" style="margin-top:10px">Справочник Розенталя (§ 30) называет ещё несколько редких случаев: общая частица, две назывные части, две безличные части с синонимичными словами и др. В школьных контрольных они встречаются редко, поэтому здесь подробно не разбираются.</p>
+
+  <div class="trap">
+    <h4>🪤 Ловушка на контрольной</h4>
+    <p><b>Обстоятельство или придаточное в начале предложения ещё не значит, что оно общее.</b> Спроси себя: относится ли оно по смыслу к <b>обеим</b> частям?</p>
+    <div class="exbox" style="background:var(--surface)">
+      <p class="ex k-soed" data-mk>Ночью [p1:ударил] [s1:мороз]{,}‖{{и}} утром [s2:лужи] [p2:покрылись] льдом.</p>
+      <p class="why">«Ночью» относится только к первой части, у второй части своё обстоятельство «утром». Общего члена нет, поэтому <b>запятая нужна</b>.</p>
+    </div>
+    <div class="exbox" style="background:var(--surface)">
+      <p class="ex k-soed" data-mk>Когда Каштанка проснулась{,} [p1:было] уже [p1:светло]{,}‖{{и}} с улицы [p2:доносился] [s2:шум]…</p>
+      <p class="why">А. П. Чехов, пример из справочника Розенталя. Придаточное «когда Каштанка проснулась» относится только к первой части, поэтому между частями ССП стоит запятая.</p>
+    </div>
+    <div class="exbox" style="background:var(--surface)">
+      <p class="ex k-soed" data-mk>((В такую погоду)) {{и}} [s1:волк] [p1:не рыщет]{,}‖{{и}} [s2:медведь] [p2:не вылезает] из берлоги.</p>
+      <p class="why">Пример из справочника Розенталя. Общий член есть, но союз <b>повторяется</b> (и…и), а при повторяющемся союзе запятая ставится всегда.</p>
+    </div>
+    <div class="exbox" style="background:var(--surface)">
+      <p class="ex k-prot" data-mk>Утром [p1:было] [p1:пасмурно]{,}‖{{но}} к обеду [p2:выглянуло] [s2:солнце].</p>
+      <p class="why">Союз <b>но</b> противительный, правило об общем элементе к нему не применяется. Запятая нужна.</p>
+    </div>
+  </div>
+
+  <div class="warn"><b>Не ставь лишнюю запятую перед однородными сказуемыми!</b>
+    <span class="ex" data-mk>[s1:Мальчик] [p1:открыл] окно {{и}} [p1:выглянул] на улицу.</span><br>
+    Здесь одна основа, «и» соединяет однородные сказуемые, и запятая не нужна. Справочник Розенталя приводит такой пример: «Автор прочитал корректуру и сам внёс нужные исправления» (простое предложение, запятой нет).
+  </div>
+</section>
+
+<!-- ============ 5. vs HOMOGENEOUS ============ -->
+<section class="page" id="s5" data-title="ССП и однородные" data-grp="Теория">
+  <div class="kicker">Раздел 5</div>
+  <h2>ССП и простое предложение с однородными членами</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Признак</th><th>ССП</th><th>Простое с однородными членами</th></tr>
+    <tr><td><b>Основы</b></td><td>две и более</td><td>одна</td></tr>
+    <tr><td><b>Самостоятельные части</b></td><td>есть: каждую можно произнести как отдельное предложение</td><td>нет: однородные члены — части одного предложения</td></tr>
+    <tr><td><b>Что соединяет союз</b></td><td>целые части (основы со своими словами)</td><td>однородные члены (сказуемые, подлежащие, дополнения…)</td></tr>
+    <tr><td><b>Пример</b></td><td class="ex" style="font-size:1rem">Листья пожелтели, и лес стал прозрачным.</td><td class="ex" style="font-size:1rem">Листья пожелтели и опали.</td></tr>
+    <tr><td><b>Запятая перед одиночным «и»</b></td><td>ставится (кроме случаев с общим элементом)</td><td>не ставится</td></tr>
+    <tr><td><b>Запятая перед «а», «но»</b></td><td>ставится</td><td>тоже ставится! Поэтому по запятой тип предложения не определить, нужно считать основы</td></tr>
+  </table></div>
+
+  <h3>Упражнение: простое или ССП?</h3>
+  <p class="src">Предложения попарно похожи, но устроены по-разному.</p>
+  <div id="q5"></div>
+</section>
+
+<!-- ============ 6. vs other complex ============ -->
+<section class="page" id="s6" data-title="ССП, СПП и БСП" data-grp="Теория">
+  <div class="kicker">Раздел 6</div>
+  <h2>ССП и другие виды сложных предложений</h2>
+  <p class="lead">Сначала определи, что предложение сложное (≥ 2 основ). Потом смотри, <b>чем</b> связаны части.</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th></th><th style="color:var(--soed)">ССП</th><th style="color:var(--prot)">СПП</th><th style="color:var(--razd)">БСП</th></tr>
+    <tr><td><b>Средство связи</b></td><td>сочинительный союз: <i>и, а, но, да, или, либо, то…то…</i></td><td>подчинительный союз (<i>что, чтобы, когда, если, потому что, хотя</i>…) или союзное слово (<i>который, где, куда, какой</i>…)</td><td>союза нет, связь по смыслу и интонации</td></tr>
+    <tr><td><b>Части</b></td><td>равноправны</td><td>главная + придаточная</td><td>равноправны или связаны по смыслу (причина, пояснение, время и др.)</td></tr>
+    <tr><td><b>Где союз</b></td><td>между частями, не входит в них</td><td>в придаточной части</td><td>союза нет</td></tr>
+    <tr><td><b>Знаки</b></td><td>запятая (иногда без неё, см. раздел 4)</td><td>придаточное выделяется запятыми</td><td>запятая, точка с запятой, двоеточие, тире</td></tr>
+    <tr><td><b>Пример</b></td><td class="ex" style="font-size:1rem">Прозвенел звонок, и урок начался.</td><td class="ex" style="font-size:1rem">Когда прозвенел звонок, урок начался.</td><td class="ex" style="font-size:1rem">Прозвенел звонок — урок начался.</td></tr>
+  </table></div>
+  <div class="grid3">
+    <div class="card" style="margin:0"><b>1. Основы</b><p>Одна — простое. Две и больше — сложное. Это первый шаг всегда.</p></div>
+    <div class="card" style="margin:0"><b>2. Средство связи</b><p>Сочинительный союз даёт ССП, подчинительный союз или союзное слово — СПП, отсутствие союза — БСП.</p></div>
+    <div class="card" style="margin:0"><b>3. Отношения</b><p>Можно задать вопрос от одной части к другой? Тогда это подчинение (СПП).</p></div>
+  </div>
+</section>
+
+<!-- ============ 7. TRAINER ============ -->
+<section class="page" id="s7" data-title="Тренажёр" data-grp="Практика">
+  <div class="kicker">Практика</div>
+  <h2>Интерактивный тренажёр</h2>
+  <p class="lead">Четыре уровня, от простого к сложному. После каждого ответа появится объяснение.</p>
+  <div class="tabs" id="lvlTabs"></div>
+  <div id="lvlBox"></div>
+</section>
+
+<!-- ============ 8. TEST ============ -->
+<section class="page" id="s8" data-title="Пробная контрольная" data-grp="Практика">
+  <div class="kicker">Итоговая проверка</div>
+  <h2>Пробная контрольная</h2>
+  <div id="testBox"></div>
+</section>
+
+<!-- ============ 9. CHEAT ============ -->
+<section class="page" id="s9" data-title="Шпаргалка" data-grp="Повторение">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><div class="kicker">За 3–5 минут до контрольной</div><h2 style="margin:0">Что нужно запомнить</h2></div>
+    <button class="btn ghost noprint" onclick="window.print()">🖨 Распечатать</button>
+  </div>
+  <div class="cheat" style="margin-top:12px">
+    <div class="c"><h4>Определение</h4><b>ССП</b> — сложное предложение, части которого <b>равноправны</b> и соединены <b>сочинительными союзами</b>.<br>Схема: [ ], и [ ].</div>
+    <div class="c"><h4>Союзы</h4>
+      <span style="color:var(--soed);font-weight:700">Соединительные:</span> и, да (= и), ни…ни<br>
+      <span style="color:var(--prot);font-weight:700">Противительные:</span> а, но, да (= но), однако, зато<br>
+      <span style="color:var(--razd);font-weight:700">Разделительные:</span> или, либо, то…то, не то…не то, то ли…то ли</div>
+    <div class="c"><h4>Алгоритм</h4><ol><li>Найди основы и посчитай их</li><li>1 основа — простое</li><li>Найди границы частей</li><li>Определи средство связи</li><li>Сочинительный союз и равноправие частей — ССП</li></ol></div>
+    <div class="c wide"><h4>Запятая ставится</h4>Между частями ССП перед союзом: <span class="ex k-soed" data-mk>[s1:Ветер] [p1:усилился]{,} {{и}} [p2:пошёл] [s2:дождь].</span><br>При <b>а, но, однако, зато, да (= но)</b> и при <b>повторяющихся</b> союзах (и…и, то…то) ставится всегда.</div>
+    <div class="c"><h4>«Да» — проверка</h4>Замени на <b>и</b> — соединительный.<br>Замени на <b>но</b> — противительный.</div>
+    <div class="c wide"><h4>Запятая НЕ ставится (только при одиночных и, да = и, или, либо)</h4>
+      <ul><li>общий второстепенный член: <i>К вечеру ветер стих и небо очистилось.</i></li>
+      <li>общая придаточная часть: <i>Когда взошло солнце, туман рассеялся и заблестела роса.</i></li>
+      <li>общее вводное слово: <i>Короче говоря, экзамены кончились и начались каникулы.</i></li>
+      <li>обе части вопросительные, восклицательные или побудительные: <i>Как он смешон и как глупы его выходки!</i></li></ul>
+      ⚠ Проверяй, что элемент относится <b>к обеим</b> частям по смыслу.</div>
+    <div class="c"><h4>ССП или однородные?</h4>
+      <span class="ex" data-mk>[s1:Листья] [p1:пожелтели]{,} {{и}} [s2:лес] [p2:стал прозрачным].</span> — 2 основы, ССП<br>
+      <span class="ex" data-mk>[s1:Листья] [p1:пожелтели] {{и}} [p1:опали].</span> — 1 основа, без запятой</div>
+  </div>
+</section>
+
+<!-- ============ 10. SOURCES ============ -->
+<section class="page" id="s10" data-title="Источники" data-grp="Повторение">
+  <div class="kicker">Для преподавателя</div>
+  <h2>Источники</h2>
+  <ol>
+    <li><b>Розенталь Д. Э.</b> Справочник по русскому языку. Орфография и пунктуация. Раздел «Пунктуация», раздел 9 «Знаки препинания в сложносочинённом предложении», <b>§ 30 «Запятая в сложносочинённом предложении»</b> (п. 1 — союзы и постановка запятой; п. 2 — общий элемент; п. 3 — вопросительные, побудительные, восклицательные и др. части). Электронная версия: <a href="http://old-rozental.ru/punctuatio.php?sid=133" target="_blank" rel="noopener">old-rozental.ru, § 30</a>; <a href="http://old-rozental.ru/punctuatio.php?sid=132" target="_blank" rel="noopener">раздел 9</a>.</li>
+    <li><b>Правила русской орфографии и пунктуации</b> (утверждены АН СССР, Министерством высшего образования СССР и Министерством просвещения РСФСР в 1956 г.). Раздел «Запятая между независимыми предложениями…», <b>§ 136</b> (повторяющиеся союзы), <b>§ 137</b> с примечанием (общий второстепенный член, общее придаточное), <b>§ 138</b>. Электронная версия: <a href="https://www.azbyka.ru/otechnik/Spravochniki/pravila-russkoj-orfografii-i-punktuatsii/29" target="_blank" rel="noopener">azbyka.ru</a>.</li>
+    <li><b>Правила русской орфографии и пунктуации. Полный академический справочник</b> / под ред. В. В. Лопатина. М., 2006 (Институт русского языка им. В. В. Виноградова РАН). Раздел о знаках препинания в ССП; по перекрёстной ссылке справочника Розенталя соответствует § 112. Текст: <a href="https://orfo.ruslang.ru/docs/biblio/pravila_2006.pdf" target="_blank" rel="noopener">orfo.ruslang.ru (PDF)</a>.</li>
+    <li><b>Тростенцова Л. А., Ладыженская Т. А., Дейкина А. Д., Александрова О. М.</b> Русский язык. 9 класс. М.: Просвещение. Глава «Сложносочинённые предложения» (понятие ССП, виды союзов и смысловые отношения).</li>
+    <li><b>ФИПИ.</b> Демоверсии, спецификации, кодификаторы ОГЭ по русскому языку: <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory" target="_blank" rel="noopener">fipi.ru</a>. Используется как ориентир по содержанию темы в курсе 9 класса.</li>
+  </ol>
+
+  <h3>Таблица контроля качества</h3>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Проверяемый элемент</th><th>Источник</th><th>Раздел</th><th>Статус проверки</th></tr>
+    <tr><td>Запятая между частями ССП при соединительных, противительных, разделительных союзах</td><td>Розенталь; Правила 1956</td><td>§ 30, п. 1; § 136–137</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Состав групп союзов (и, да, ни…ни / а, но, да, однако, зато / или, либо, то…то, то ли…то ли, не то…не то)</td><td>Розенталь</td><td>§ 30, п. 1</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>«Тоже, также» — расхождение классификаций</td><td>Розенталь (присоединительные); школьные учебники (соединительные)</td><td>§ 30, п. 1, подп. 4</td><td class="ok-t">Проверено; в заданиях не используется</td></tr>
+    <tr><td>Нет запятой при общем второстепенном члене (только одиночные и, да, или, либо)</td><td>Розенталь; Правила 1956</td><td>§ 30, п. 2, подп. 1; § 137, примеч.</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Нет запятой при общей придаточной части</td><td>Розенталь; Правила 1956</td><td>§ 30, п. 2, подп. 2; § 137, примеч.</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Нет запятой при общем вводном слове</td><td>Розенталь</td><td>§ 30, п. 2, подп. 4</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Нет запятой: вопросительные, восклицательные, побудительные части</td><td>Розенталь</td><td>§ 30, п. 3</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>При повторяющемся союзе запятая ставится и при общем члене</td><td>Розенталь; Правила 1956</td><td>§ 30, п. 2, примеч. 1; § 136</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Придаточное, относящееся к одной части, запятую не снимает (пример про Каштанку)</td><td>Розенталь</td><td>§ 30, п. 2, подп. 2</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Однородные сказуемые без запятой перед одиночным «и»</td><td>Розенталь</td><td>§ 30, п. 1, примеч.</td><td class="ok-t">Проверено по тексту</td></tr>
+    <tr><td>Определение ССП, равноправие частей, отличие от СПП и БСП, смысловые значения союзов</td><td>Учебник 9 класса (Тростенцова и др.)</td><td>гл. «Сложносочинённые предложения»</td><td>Стандартная школьная трактовка; онлайн-текст учебника не открывался, сверить с изданием ученицы</td></tr>
+    <tr><td>Номер § 112 в справочнике под ред. Лопатина</td><td>Перекрёстная ссылка на сайте справочника Розенталя</td><td>—</td><td>PDF не удалось загрузить; номер указан по ссылке</td></tr>
+    <tr><td>Все упражнения: одна основа или несколько, однозначность ответа, отсутствие спорных общих членов</td><td>Сверено с правилами выше</td><td>Тренажёр, контрольная</td><td class="ok-t">Проведён аудит</td></tr>
+  </table></div>
+  <p class="src">Примеры с пометкой «из справочника Розенталя» приведены по § 30. Остальные примеры составлены для пособия и проверены на соответствие этим правилам. Спорные случаи с неочевидным общим членом в задания не включались.</p>
+</section>
+
+<div class="donebtn" id="doneRow">
+  <button class="btn" id="doneBtn">✓ Раздел изучен</button>
+  <span class="src" id="doneTxt"></span>
+</div>
+<div class="pager">
+  <button class="btn ghost" id="prevBtn">← Назад</button>
+  <button class="btn" id="nextBtn">Далее →</button>
+</div>
+</main>
+</div>
+
+<script>
+/* ---------- utils ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function mk(s){
+  return s
+   .replace(/\{\{([^}]+)\}\}/g,'<span class="conj">$1</span>')
+   .replace(/\(\(([^)]+)\)\)/g,'<span class="common">$1</span>')
+   .replace(/\[s(\d):([^\]]+)\]/g,'<span class="subj b$1">$2</span>')
+   .replace(/\[p(\d):([^\]]+)\]/g,'<span class="pred b$1">$2</span>')
+   .replace(/\{([,!?:;—])\}/g,'<span class="pm">$1</span>')
+   .replace(/‖/g,'<span class="bd" title="граница частей"></span>');
+}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$$('[data-mk]').forEach(el=>el.innerHTML=mk(el.innerHTML));
+
+/* ---------- theme ---------- */
+$('#themeBtn').onclick=()=>{
+  const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const nx=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;store.set('ssp-theme',nx);
+};
+const th=store.get('ssp-theme',null); if(th) document.documentElement.dataset.theme=th;
+
+/* ---------- navigation & progress ---------- */
+const pages=$$('section.page');
+let done=new Set(store.get('ssp-done',[]));
+function buildNav(){
+  let h='',g='',m='';
+  pages.forEach((p,i)=>{
+    if(p.dataset.grp!==g){g=p.dataset.grp;h+=`<div class="grp">${g}</div>`}
+    h+=`<a href="#/${p.id}" data-i="${i}" class="${done.has(p.id)?'done':''}"><span class="num">${done.has(p.id)?'✓':i}</span>${p.dataset.title}</a>`;
+    if(i>0) m+=`<a href="#/${p.id}"><small>${p.dataset.grp} · ${i}</small><b>${p.dataset.title}</b></a>`;
+  });
+  $('#nav').innerHTML=h;$('#homeMap').innerHTML=m;
+  const total=pages.length;
+  $('#progBar').style.width=(done.size/total*100)+'%';
+  $('#progTxt').textContent=`Изучено разделов: ${done.size} из ${total}`;
+  markActive();
+}
+let curIdx=0;
+function show(id){
+  let i=pages.findIndex(p=>p.id===id); if(i<0)i=0; curIdx=i;
+  pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+  markActive();
+  $('#prevBtn').style.visibility=i===0?'hidden':'visible';
+  $('#nextBtn').style.visibility=i===pages.length-1?'hidden':'visible';
+  $('#nextBtn').textContent=i<pages.length-1?`Далее: ${pages[i+1].dataset.title} →`:'';
+  updDone();
+  $('#side').classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function markActive(){$$('#nav a').forEach(a=>a.classList.toggle('active',+a.dataset.i===curIdx))}
+function updDone(){
+  const id=pages[curIdx].id;
+  $('#doneBtn').textContent=done.has(id)?'↺ Снять отметку':'✓ Раздел изучен';
+  $('#doneBtn').className=done.has(id)?'btn ghost':'btn';
+  $('#doneTxt').textContent=done.has(id)?'Раздел отмечен как изученный.':'';
+}
+$('#doneBtn').onclick=()=>{const id=pages[curIdx].id;done.has(id)?done.delete(id):done.add(id);store.set('ssp-done',[...done]);buildNav();updDone()};
+$('#prevBtn').onclick=()=>{location.hash='/'+pages[Math.max(0,curIdx-1)].id};
+$('#nextBtn').onclick=()=>{location.hash='/'+pages[Math.min(pages.length-1,curIdx+1)].id};
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+const route=()=>location.hash.replace(/^#\/?/,'');
+window.addEventListener('hashchange',()=>show(route()));
+
+/* ---------- decision tree ---------- */
+const TREE={
+  start:{q:'Сколько в предложении грамматических основ?',o:[['Одна','r_simple'],['Две или больше','link']]},
+  link:{q:'Чем связаны части?',o:[['Сочинительным союзом (и, а, но, да, или, либо, то…то…)','eq'],['Подчинительным союзом или союзным словом (что, когда, если, который…)','r_spp'],['Союза нет, только интонация','r_bsp']]},
+  eq:{q:'Можно ли от одной части задать вопрос к другой?',o:[['Нет, части равноправны','r_ssp'],['Да, одна часть зависит от другой','r_check']]},
+  r_simple:{r:'Простое предложение. Если есть союз «и», он соединяет однородные члены. Перед одиночным «и» запятая не нужна.',c:'var(--surface2)'},
+  r_spp:{r:'Сложноподчинённое предложение (СПП). Есть главная и придаточная часть.',c:'var(--prot-bg)'},
+  r_bsp:{r:'Бессоюзное сложное предложение (БСП).',c:'var(--razd-bg)'},
+  r_ssp:{r:'Это ССП! Теперь определи вид союза и проверь, нужна ли запятая (раздел 4).',c:'var(--soed-bg)'},
+  r_check:{r:'Проверь союз ещё раз. Сочинительный союз не делает одну часть зависимой. Если вопрос задаётся, скорее всего, это подчинительный союз и, значит, СПП.',c:'var(--warn-bg)'}
+};
+let tPath=[];
+function renderTree(node='start'){
+  const n=TREE[node];let h='';
+  if(tPath.length) h+=`<div class="tpath">${tPath.map(p=>`<span>${p}</span>`).join('→')}</div>`;
+  if(n.r){h+=`<div class="tres" style="background:${n.c}">${n.r}</div><button class="btn ghost" id="treeReset" style="margin-top:10px">↺ Начать заново</button>`}
+  else{h+=`<div class="tnode"><div class="q">${n.q}</div><div class="opts col">${n.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`}
+  const box=$('#tree');box.innerHTML=`<div class="tree">${h}</div>`;
+  if(n.r) $('#treeReset').onclick=()=>{tPath=[];renderTree()};
+  else $$('.opt',box).forEach(b=>b.onclick=()=>{const o=n.o[+b.dataset.i];tPath.push(o[0].split(' (')[0]);renderTree(o[1])});
+}
+renderTree();
+
+/* ---------- generic quiz ---------- */
+function renderQuiz(box,items,opt={}){
+  let ans=0,ok=0;
+  const kind=opt.kind||'';
+  box.innerHTML=`<div class="scorebar"><span><b>${opt.title||''}</b></span><span class="pill" data-sc>0 / ${items.length}</span><button class="btn ghost" data-reset>↺ Заново</button></div>`+
+  items.map((it,i)=>`<div class="qcard" data-q="${i}">
+     <div class="qnum">Задание ${i+1}</div>
+     <div class="ex ${it.k||kind}">${mk(it.q)}</div>
+     <div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>
+     <div class="fb"></div></div>`).join('')+`<div data-sum></div>`;
+  $('[data-reset]',box).onclick=()=>renderQuiz(box,items,opt);
+  $$('.qcard',box).forEach(card=>{
+    const it=items[+card.dataset.q];
+    $$('.opt',card).forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j, right=j===it.a;
+      $$('.opt',card).forEach(x=>{x.disabled=true;if(+x.dataset.j===it.a)x.classList.add('right')});
+      if(!right)b.classList.add('wrong');
+      ans++;if(right)ok++;
+      const fb=$('.fb',card);fb.className='fb on '+(right?'good':'bad');
+      fb.innerHTML=`<b>${right?'✓ Верно!':'✗ Неверно.'}</b> Правильный ответ: <b>${it.o[it.a]}</b>.<div class="ex ${it.k||kind}" style="margin:6px 0">${mk(it.full||it.q)}</div>${it.ex}`;
+      $('[data-sc]',box).textContent=`${ok} / ${items.length}`;
+      if(ans===items.length){
+        const pct=ok/items.length;
+        $('[data-sum]',box).innerHTML=`<div class="summary"><b>Результат: ${ok} из ${items.length}.</b> ${pct>=.9?'Отлично! Можно идти дальше.':pct>=.7?'Хорошо! Перечитай объяснения к ошибкам.':'Стоит повторить теорию и пройти уровень ещё раз.'}
+          <div class="opts"><button class="btn ghost" data-again>↺ Пройти заново</button>${opt.next?`<button class="btn" data-next>${opt.nextLabel||'Следующий уровень →'}</button>`:''}</div></div>`;
+        $('[data-again]',box).onclick=()=>{renderQuiz(box,items,opt);box.scrollIntoView({behavior:'smooth'})};
+        if(opt.next) $('[data-next]',box).onclick=opt.next;
+      }
+    });
+  });
+}
+
+/* ---------- Section 5 exercise ---------- */
+const Q5=[
+ {q:'Мальчик подбежал к окну и распахнул его.',o:['Простое','ССП'],a:0,full:'[s1:Мальчик] [p1:подбежал] к окну {{и}} [p1:распахнул] его.',ex:'Одна основа: <i>мальчик подбежал и распахнул</i>. «И» соединяет однородные сказуемые, запятая не нужна.'},
+ {q:'Мальчик подбежал к окну, и рама со скрипом распахнулась.',o:['Простое','ССП'],a:1,full:'[s1:Мальчик] [p1:подбежал] к окну{,}‖{{и}} [s2:рама] со скрипом [p2:распахнулась].',ex:'Две основы: <i>мальчик подбежал</i>; <i>рама распахнулась</i>. У второй части своё подлежащее.'},
+ {q:'Листья пожелтели и опали.',o:['Простое','ССП'],a:0,full:'[s1:Листья] [p1:пожелтели] {{и}} [p1:опали].',ex:'Одна основа с однородными сказуемыми.'},
+ {q:'Листья пожелтели, и лес стал прозрачным.',o:['Простое','ССП'],a:1,full:'[s1:Листья] [p1:пожелтели]{,}‖{{и}} [s2:лес] [p2:стал прозрачным].',ex:'Две основы: <i>листья пожелтели</i>; <i>лес стал прозрачным</i>.'},
+ {q:'Я позвонил, но никто не ответил.',o:['Простое','ССП'],a:1,k:'k-prot',full:'[s1:Я] [p1:позвонил]{,}‖{{но}} [s2:никто] [p2:не ответил].',ex:'Две основы: <i>я позвонил</i>; <i>никто не ответил</i>.'},
+ {q:'Я позвонил, но не дождался ответа.',o:['Простое','ССП'],a:0,k:'k-prot',full:'[s1:Я] [p1:позвонил]{,} {{но}} [p1:не дождался] ответа.',ex:'Одна основа: <i>я позвонил, но не дождался</i>. Запятая стоит, потому что однородные сказуемые соединены противительным союзом «но». Предложение простое.'}
+];
+renderQuiz($('#q5'),Q5,{title:'Простое или ССП?',kind:'k-soed'});
+
+/* ---------- Trainer levels ---------- */
+const T4=['ССП','Простое','СПП','БСП'];
+const L1=[
+ {q:'Наступила весна, и на деревьях появились первые листья.',o:T4,a:0,full:'[p1:Наступила] [s1:весна]{,}‖{{и}} на деревьях [p2:появились] первые [s2:листья].',ex:'Две основы: <i>весна наступила</i>; <i>листья появились</i>. Связь — сочинительный союз «и».'},
+ {q:'Наступила весна и принесла с собой тепло.',o:T4,a:1,full:'[p1:Наступила] [s1:весна] {{и}} [p1:принесла] с собой тепло.',ex:'Одна основа: <i>весна наступила и принесла</i> (однородные сказуемые).'},
+ {q:'Когда наступила весна, на деревьях появились листья.',o:T4,a:2,full:'Когда [p1:наступила] [s1:весна]{,} на деревьях [p2:появились] [s2:листья].',ex:'Две основы, связь — подчинительный союз «когда». От главной части задаётся вопрос: появились (когда?) когда наступила весна.'},
+ {q:'Наступила весна, на деревьях появились первые листья.',o:T4,a:3,full:'[p1:Наступила] [s1:весна]{,}‖на деревьях [p2:появились] первые [s2:листья].',ex:'Две основы, союза нет, связь только интонационная. Это БСП.'},
+ {q:'Я долго звал собаку, но она не откликалась.',o:T4,a:0,k:'k-prot',full:'[s1:Я] долго [p1:звал] собаку{,}‖{{но}} [s2:она] [p2:не откликалась].',ex:'Две основы: <i>я звал</i>; <i>она не откликалась</i>. Союз «но» противительный.'},
+ {q:'Брат и сестра пошли в библиотеку.',o:T4,a:1,full:'[s1:Брат] {{и}} [s1:сестра] [p1:пошли] в библиотеку.',ex:'Одна основа с однородными подлежащими.'},
+ {q:'Мне хотелось спать, а друзья предлагали ещё погулять.',o:T4,a:0,k:'k-prot',full:'Мне [p1:хотелось спать]{,}‖{{а}} [s2:друзья] [p2:предлагали] ещё погулять.',ex:'Две основы: <i>хотелось спать</i> (безличная часть); <i>друзья предлагали</i>. Союз «а».'},
+ {q:'Я знаю, что завтра будет контрольная.',o:T4,a:2,full:'[s1:Я] [p1:знаю]{,} что завтра [p2:будет] [s2:контрольная].',ex:'Две основы, подчинительный союз «что». Вопрос: знаю (что?) что завтра будет контрольная.'},
+ {q:'То ли ветер стучал в окно, то ли кто-то бродил по двору.',o:T4,a:0,k:'k-razd',full:'{{То ли}} [s1:ветер] [p1:стучал] в окно{,}‖{{то ли}} [s2:кто-то] [p2:бродил] по двору.',ex:'Две основы: <i>ветер стучал</i>; <i>кто-то бродил</i>. Разделительный повторяющийся союз «то ли…то ли».'},
+ {q:'Стемнело, на небе зажглись первые звёзды.',o:T4,a:3,full:'[p1:Стемнело]{,}‖на небе [p2:зажглись] первые [s2:звёзды].',ex:'Две основы, союза нет. Это БСП.'}
+];
+const T3=['Соединительный','Противительный','Разделительный'];
+const L2=[
+ {q:'Шёл мелкий дождь, {{и}} по стеклу стекали капли.',o:T3,a:0,k:'k-soed',ex:'«И» соединительный. Значение — одновременность.'},
+ {q:'Мы долго ждали автобус, {{да}} он так и не пришёл.',o:T3,a:1,k:'k-prot',ex:'«Да» можно заменить на «но»: «ждали, но он не пришёл». Значит, противительный.'},
+ {q:'Дул холодный ветер, {{да}} моросил мелкий дождь.',o:T3,a:0,k:'k-soed',ex:'«Да» можно заменить на «и»: «дул ветер, и моросил дождь». Значит, соединительный.'},
+ {q:'{{То}} гремел гром, {{то}} наступала тишина.',o:T3,a:2,k:'k-razd',ex:'«То…то» — разделительный повторяющийся союз. Значение — чередование.'},
+ {q:'Я люблю зиму, {{а}} моя сестра больше любит лето.',o:T3,a:1,k:'k-prot',ex:'«А» противительный. Значение — сопоставление.'},
+ {q:'{{Или}} ты сейчас же соберёшься, {{или}} мы уедем без тебя.',o:T3,a:2,k:'k-razd',ex:'«Или…или» разделительный. Значение — взаимоисключение: произойдёт одно из двух.'},
+ {q:'{{Ни}} телефон не звонил, {{ни}} в дверь никто не стучал.',o:T3,a:0,k:'k-soed',ex:'«Ни…ни» — соединительный повторяющийся союз с отрицанием.'},
+ {q:'Дождь закончился, {{однако}} небо оставалось хмурым.',o:T3,a:1,k:'k-prot',ex:'«Однако» (= но) противительный. Значение — несоответствие ожидаемому.'},
+ {q:'{{Не то}} птица вскрикнула в кустах, {{не то}} скрипнула ветка.',o:T3,a:2,k:'k-razd',ex:'«Не то…не то» разделительный. Значение — неуверенность, предположение.'},
+ {q:'Прозвенел звонок, {{и}} ученики вышли из класса.',o:T3,a:0,k:'k-soed',ex:'«И» соединительный. Значение — последовательность событий.'}
+];
+const PN=['Запятая нужна','Запятая не нужна'];
+const S='<span class="slot">?</span>';
+const L3=[
+ {q:`Подул холодный ветер ${S} и небо затянуло тучами.`,o:PN,a:0,full:'[p1:Подул] холодный [s1:ветер]{,}‖{{и}} небо [p2:затянуло] тучами.',ex:'Две основы, общего элемента нет. Запятая перед «и» ставится по основному правилу.'},
+ {q:`К вечеру ветер стих ${S} и небо очистилось от туч.`,o:PN,a:1,full:'((К вечеру)) [s1:ветер] [p1:стих]‖{{и}} [s2:небо] [p2:очистилось] от туч.',ex:'Обстоятельство «к вечеру» относится к обеим частям (к вечеру стих, к вечеру очистилось). При общем второстепенном члене перед одиночным «и» запятая не ставится.'},
+ {q:`Когда прозвенел звонок ученики вышли из класса ${S} и коридор наполнился шумом.`,o:PN,a:1,full:'((Когда прозвенел звонок)){,} [s1:ученики] [p1:вышли] из класса‖{{и}} [s2:коридор] [p2:наполнился] шумом.',ex:'Придаточное «когда прозвенел звонок» общее для обеих частей ССП, поэтому между ними запятой нет. Само придаточное отделяется запятой.'},
+ {q:`К сожалению билеты закончились ${S} и мы не попали на концерт.`,o:PN,a:1,full:'((К сожалению)){,} [s1:билеты] [p1:закончились]‖{{и}} [s2:мы] [p2:не попали] на концерт.',ex:'Вводное сочетание «к сожалению» относится к обеим частям. При общем вводном слове запятая между частями не ставится. Вводное слово выделяется запятой.'},
+ {q:`Сколько стоит билет ${S} и когда отправляется автобус?`,o:PN,a:1,full:'Сколько [p1:стоит] [s1:билет]‖{{и}} когда [p2:отправляется] [s2:автобус]((?))',ex:'Обе части вопросительные. В таком ССП запятая перед соединительным союзом не ставится.'},
+ {q:`Как ярко светит солнце ${S} и как весело поют птицы!`,o:PN,a:1,full:'Как ярко [p1:светит] [s1:солнце]‖{{и}} как весело [p2:поют] [s2:птицы]((!))',ex:'Обе части восклицательные. Запятая перед «и» не ставится.'},
+ {q:`Мальчик открыл окно ${S} и выглянул на улицу.`,o:PN,a:1,full:'[s1:Мальчик] [p1:открыл] окно {{и}} [p1:выглянул] на улицу.',ex:'Это не ССП: основа одна, «и» соединяет однородные сказуемые. Перед одиночным «и» запятая не ставится.'},
+ {q:`Солнце село ${S} но на улице было ещё светло.`,o:PN,a:0,k:'k-prot',full:'[s1:Солнце] [p1:село]{,}‖{{но}} на улице [p2:было] ещё [p2:светло].',ex:'Союз «но» противительный. Между частями ССП запятая ставится всегда.'},
+ {q:`И гром гремел ${S} и молнии сверкали.`,o:PN,a:0,full:'{{И}} [s1:гром] [p1:гремел]{,}‖{{и}} [s2:молнии] [p2:сверкали].',ex:'Союз повторяющийся (и…и). Запятая ставится перед вторым «и».'},
+ {q:`Ночью ударил мороз ${S} и утром лужи покрылись льдом.`,o:PN,a:0,full:'Ночью [p1:ударил] [s1:мороз]{,}‖{{и}} утром [s2:лужи] [p2:покрылись] льдом.',ex:'Ловушка! «Ночью» относится только к первой части, у второй своё обстоятельство «утром». Общего члена нет, запятая нужна.'}
+];
+
+/* Level 4 tasks */
+const L4=[
+ {title:'Задание 1',k:'k-soed',end:'.',
+  t:[['Солнце','s1'],['скрылось','p1'],['за',''],['лесом',''],['и','c'],['в',''],['долине',''],['сразу',''],['стало','p2'],['прохладно','p2']],bd:3,
+  full:'[s1:Солнце] [p1:скрылось] за лесом{,}‖{{и}} в долине сразу [p2:стало прохладно].',
+  steps:[
+   {type:'bases',q:'Шаг 1. Отметь слова, которые входят в грамматические основы (все главные члены).'},
+   {type:'boundary',q:'Шаг 2. Нажми на промежуток между словами, где проходит граница частей.'},
+   {type:'conj',q:'Шаг 3. Отметь союз, который связывает части.'},
+   {type:'choice',q:'Шаг 4. Какой это союз?',o:['Соединительный','Противительный','Разделительный'],a:0,ex:'«И» — соединительный союз.'},
+   {type:'choice',q:'Шаг 5. Какие смысловые отношения между частями?',o:['Вторая часть называет то, что произошло вслед за первым событием (последовательность, следствие)','Противопоставление','Чередование событий','Выбор одного из двух'],a:0,ex:'Солнце скрылось, поэтому и после этого стало прохладно.'},
+   {type:'choice',q:'Шаг 6. Нужна ли запятая между частями?',o:['Да: две основы и нет общего элемента','Нет: части соединены одиночным «и»','Нет: «за лесом» — общий член'],a:0,ex:'«За лесом» относится только к первой части. Общего элемента нет, поэтому запятая ставится по основному правилу.'}
+  ]},
+ {title:'Задание 2',k:'k-soed',end:'.',
+  t:[['Весной','cm'],['снег','s1'],['быстро',''],['растаял','p1'],['и','c'],['по',''],['оврагам',''],['побежали','p2'],['шумные',''],['ручьи','s2']],bd:3,
+  full:'((Весной)) [s1:снег] быстро [p1:растаял]‖{{и}} по оврагам [p2:побежали] шумные [s2:ручьи].',
+  steps:[
+   {type:'bases',q:'Шаг 1. Найди и отметь все слова, входящие в грамматические основы.'},
+   {type:'conj',q:'Шаг 2. Отметь союз.'},
+   {type:'common',q:'Шаг 3. Есть ли здесь слово, которое относится к обеим частям сразу? Отметь его.'},
+   {type:'boundary',q:'Шаг 4. Где граница между частями?'},
+   {type:'choice',q:'Шаг 5. Нужна ли запятая перед «и»?',o:['Нужна: в предложении две основы','Не нужна: обстоятельство «весной» общее для обеих частей, союз одиночный «и»','Не нужна: это простое предложение'],a:1,ex:'Весной растаял и весной побежали. При общем второстепенном члене перед одиночным «и» запятая не ставится. «По оврагам» относится только ко второй части, поэтому общим не является.'}
+  ]},
+ {title:'Задание 3',k:'k-prot',end:'.',
+  t:[['Мы','s1'],['долго',''],['стучали','p1'],['в',''],['дверь',''],['да','c'],['никто','s2'],['нам',''],['так',''],['и',''],['не открыл','p2']],bd:4,
+  full:'[s1:Мы] долго [p1:стучали] в дверь{,}‖{{да}} [s2:никто] нам так и [p2:не открыл].',
+  steps:[
+   {type:'bases',q:'Шаг 1. Отметь главные члены обеих частей.'},
+   {type:'boundary',q:'Шаг 2. Отметь границу частей.'},
+   {type:'conj',q:'Шаг 3. Отметь союз, соединяющий части. Осторожно, здесь есть ловушка!',ex:'Союз — «да». Слово «и» в сочетании «так и не открыл» — усилительная частица, она ничего не соединяет.'},
+   {type:'choice',q:'Шаг 4. Каково значение союза и к какой группе он относится?',o:['«да» = «и», соединительный','«да» = «но», противительный','«да» = «или», разделительный'],a:1,ex:'Проверка заменой: «стучали, но никто не открыл».'},
+   {type:'choice',q:'Шаг 5. Какие смысловые отношения между частями?',o:['Одновременность','Противопоставление: результат не соответствует ожиданию','Чередование'],a:1,ex:'Ожидали, что откроют, но этого не случилось.'},
+   {type:'choice',q:'Шаг 6. Нужна ли запятая?',o:['Да: при противительном союзе запятая между частями ССП ставится','Нет: «да» не требует запятой'],a:0,ex:'Исключения об общем элементе касаются только одиночных и, да (= и), или, либо. С «да» в значении «но» запятая обязательна.'}
+  ]},
+ {title:'Задание 4',k:'k-razd',end:'.',
+  t:[['То','c'],['ветер','s1'],['завывал','p1'],['в',''],['трубе',''],['то','c'],['по',''],['крыше',''],['барабанил','p2'],['дождь','s2']],bd:4,
+  full:'{{То}} [s1:ветер] [p1:завывал] в трубе{,}‖{{то}} по крыше [p2:барабанил] [s2:дождь].',
+  steps:[
+   {type:'choice',q:'Шаг 1. Сначала посчитай: сколько в предложении грамматических основ?',o:['Одна','Две','Три'],a:1,ex:'Две основы: «ветер завывал» и «дождь барабанил».'},
+   {type:'bases',q:'Шаг 2. Теперь отметь их.'},
+   {type:'conj',q:'Шаг 3. Отметь союз. Он может состоять из нескольких слов!'},
+   {type:'boundary',q:'Шаг 4. Где проходит граница частей?'},
+   {type:'choice',q:'Шаг 5. Вид союза и смысловые отношения:',o:['Соединительный, одновременность','Разделительный, чередование','Противительный, сопоставление'],a:1,ex:'«То…то» — разделительный повторяющийся союз, события сменяют друг друга.'},
+   {type:'choice',q:'Шаг 6. Где нужна запятая?',o:['Только перед вторым «то»','Перед каждым «то», включая первое','Не нужна совсем'],a:0,ex:'При повторяющихся союзах запятая ставится перед повторяющимся союзом, то есть перед вторым «то». Перед первым «то» в начале предложения знака нет.'}
+  ]},
+ {title:'Задание 5',k:'k-soed',end:'.',
+  t:[['К счастью','cm'],['дождь','s1'],['скоро',''],['закончился','p1'],['и','c'],['мы','s2'],['успели','p2'],['вернуться','p2'],['домой','']],bd:3,
+  full:'((К счастью)){,} [s1:дождь] скоро [p1:закончился]‖{{и}} [s2:мы] [p2:успели вернуться] домой.',
+  steps:[
+   {type:'choice',q:'Шаг 1. Чем является сочетание «к счастью»?',o:['Обстоятельством','Вводным сочетанием (выражает отношение говорящего)','Частью сказуемого'],a:1,ex:'«К счастью» — вводное сочетание, оно выражает чувства говорящего и не является членом предложения.'},
+   {type:'bases',q:'Шаг 2. Отметь грамматические основы. Помни: сказуемое может состоять из двух слов.'},
+   {type:'boundary',q:'Шаг 3. Отметь границу частей.'},
+   {type:'conj',q:'Шаг 4. Отметь союз.'},
+   {type:'choice',q:'Шаг 5. Выбери правильно расставленные знаки:',o:['К счастью дождь скоро закончился, и мы успели вернуться домой.','К счастью, дождь скоро закончился, и мы успели вернуться домой.','К счастью, дождь скоро закончился и мы успели вернуться домой.','К счастью, дождь, скоро закончился и мы успели вернуться домой.'],a:2,ex:'Вводное сочетание выделяется запятой. Оно относится к обеим частям («к счастью, дождь закончился»; «к счастью, мы успели»), поэтому перед одиночным «и» запятая не ставится.'}
+  ]}
+];
+
+let l4cur=0,l4score={};
+function renderL4(box){
+  const tabs=L4.map((t,i)=>`<button class="tab ${i===l4cur?'on':''}" data-i="${i}">${t.title}${l4score[i]!=null?` · ${l4score[i]}`:''}</button>`).join('');
+  box.innerHTML=`<div class="note"><b>Полный синтаксический разбор</b>Отвечай по шагам. После каждой проверки правильный ответ появляется на предложении и остаётся там.</div><div class="tabs">${tabs}</div><div id="l4task"></div>`;
+  $$('.tab',box).forEach(b=>b.onclick=()=>{l4cur=+b.dataset.i;renderL4(box)});
+  runTask(L4[l4cur],$('#l4task'),box);
+}
+function runTask(T,el,outer){
+  let si=0,sel=new Set(),gapSel=null,rev={bases:false,boundary:false,conj:false,common:false},res=[];
+  const isBase=r=>/^[sp]/.test(r);
+  function sentence(mode){
+    let h='';
+    T.t.forEach(([w,r],i)=>{
+      let cls='tok';
+      if(rev.bases&&isBase(r)) cls+=(r[0]==='s'?' subj':' pred')+' b'+r[1];
+      if(rev.conj&&r==='c') cls+=' conj';
+      if(rev.common&&r==='cm') cls+=' common';
+      if(mode==='tok'){cls+=' click';if(sel.has(i))cls+=' pick'}
+      h+=`<button class="${cls}" data-t="${i}" ${mode==='tok'?'':'tabindex="-1"'}>${w}</button>`;
+      if(i<T.t.length-1){
+        if(mode==='gap') h+=`<button class="gap click ${gapSel===i?'pick':''}" data-g="${i}" aria-label="граница после слова ${w}"></button>`;
+        else if(rev.boundary&&T.bd===i) h+='<span class="bd"></span>';
+        else h+='<span class="sp"></span>';
+      }
+    });
+    return `<div class="sent4 ${T.k}">${h}${T.end}</div>`;
+  }
+  function draw(){
+    const st=T.steps[si];
+    const line=T.steps.map((_,j)=>`<span class="${j<si?(res[j]?'g':'b'):j===si?'cur':''}"></span>`).join('');
+    if(!st){
+      const ok=res.filter(Boolean).length;l4score[l4cur]=`${ok}/${T.steps.length}`;
+      el.innerHTML=`<div class="stepline">${line}</div><div class="card"><h3 style="margin-top:0">Разбор завершён: ${ok} из ${T.steps.length} шагов верно</h3><div class="ex ${T.k}">${mk(T.full)}</div>
+       <div class="opts"><button class="btn ghost" data-r>↺ Разобрать заново</button>${l4cur<L4.length-1?'<button class="btn" data-n>Следующее задание →</button>':'<button class="btn" data-t>Перейти к пробной контрольной →</button>'}</div></div>`;
+      $('[data-r]',el).onclick=()=>runTask(T,el,outer);
+      const n=$('[data-n]',el); if(n) n.onclick=()=>{l4cur++;renderL4(outer)};
+      const t=$('[data-t]',el); if(t) t.onclick=()=>{location.hash='/s8'};
+      const tb=$$('.tab',outer)[l4cur]; if(tb) tb.textContent=`${T.title} · ${l4score[l4cur]}`;
+      return;
+    }
+    const mode=(st.type==='bases'||st.type==='conj'||st.type==='common')?'tok':st.type==='boundary'?'gap':'none';
+    let body=sentence(mode)+`<div class="stepbox"><b>${st.q}</b>`;
+    if(st.type==='choice') body+=`<div class="opts col">${st.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>`;
+    else body+=`<div class="opts"><button class="btn" data-chk>Проверить</button></div>`;
+    body+=`<div class="fb"></div></div>`;
+    el.innerHTML=`<div class="stepline">${line}</div>`+body;
+    if(mode==='tok') $$('.tok',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.t;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('pick')});
+    if(mode==='gap') $$('.gap',el).forEach(b=>b.onclick=()=>{gapSel=+b.dataset.g;$$('.gap',el).forEach(x=>x.classList.toggle('pick',x===b))});
+    const finish=(right,msg)=>{
+      res[si]=right;
+      const fb=$('.fb',el);fb.className='fb on '+(right?'good':'bad');
+      fb.innerHTML=`<b>${right?'✓ Верно!':'✗ Не совсем.'}</b> ${msg}<div class="opts"><button class="btn" data-go>Дальше →</button></div>`;
+      $('[data-go]',el).onclick=()=>{si++;sel=new Set();gapSel=null;draw()};
+    };
+    if(st.type==='choice'){
+      $$('.opt',el).forEach(b=>b.onclick=()=>{
+        const j=+b.dataset.j;$$('.opt',el).forEach(x=>{x.disabled=true;if(+x.dataset.j===st.a)x.classList.add('right')});
+        if(j!==st.a)b.classList.add('wrong');
+        finish(j===st.a,st.ex);
+      });
+    } else {
+      $('[data-chk]',el).onclick=function(){
+        let right,msg;
+        if(st.type==='boundary'){
+          if(gapSel===null){const fb=$('.fb',el);fb.className='fb on bad';fb.innerHTML='Сначала нажми на промежуток между словами (подсвеченные полоски).';return}
+          right=gapSel===T.bd;rev.boundary=true;
+          msg=`Граница проходит после слова «${T.t[T.bd][0]}»: там заканчивается первая основа со своими словами.`;
+        } else {
+          const want=new Set(T.t.map((x,i)=>[x,i]).filter(([x])=>st.type==='bases'?isBase(x[1]):st.type==='conj'?x[1]==='c':x[1]==='cm').map(([,i])=>i));
+          right=want.size===sel.size&&[...want].every(i=>sel.has(i));
+          const words=[...want].map(i=>T.t[i][0]);
+          if(st.type==='bases'){
+            const b1=T.t.filter(x=>x[1][1]==='1'&&isBase(x[1])).map(x=>x[0]).join(' ');
+            const b2=T.t.filter(x=>x[1][1]==='2'&&isBase(x[1])).map(x=>x[0]).join(' ');
+            msg=`Основа 1: <b>${b1}</b>; основа 2: <b>${b2}</b>.`;
+          } else if(st.type==='conj') msg=st.ex||`Союз: <b>${words.join(' … ')}</b>.`;
+          else msg=`Общий элемент: <b>${words.join(' ')}</b>, он относится к обеим частям.`;
+          rev[st.type]=true;
+          if(!right){ /* show what was wrong */ }
+        }
+        const fbHolder=$('.stepbox',el);
+        el.querySelector('.sent4').outerHTML=sentence('none');
+        if(st.type!=='boundary'){
+          $$('.tok',el).forEach(b=>{const i=+b.dataset.t;const wantIt=(st.type==='bases'?isBase(T.t[i][1]):st.type==='conj'?T.t[i][1]==='c':T.t[i][1]==='cm');
+            if(sel.has(i)&&!wantIt)b.classList.add('extra');if(!sel.has(i)&&wantIt)b.classList.add('miss')});
+        }
+        this.disabled=true;
+        finish(right,msg);
+      };
+    }
+  }
+  draw();
+}
+
+const LEVELS=[
+ {name:'Уровень 1 · Найди ССП',run:b=>renderQuiz(b,L1,{title:'Определи тип предложения',kind:'k-soed',next:()=>setLevel(1)})},
+ {name:'Уровень 2 · Вид союза',run:b=>renderQuiz(b,L2,{title:'Определи вид союза',next:()=>setLevel(2)})},
+ {name:'Уровень 3 · Запятая',run:b=>renderQuiz(b,L3,{title:'Нужна ли запятая на месте «?»',kind:'k-soed',next:()=>setLevel(3)})},
+ {name:'Уровень 4 · Полный разбор',run:b=>renderL4(b)}
+];
+let lvl=0;
+function setLevel(i,noScroll){
+  lvl=i;
+  $('#lvlTabs').innerHTML=LEVELS.map((l,j)=>`<button class="tab ${j===i?'on':''}" data-i="${j}">${l.name}</button>`).join('');
+  $$('#lvlTabs .tab').forEach(b=>b.onclick=()=>setLevel(+b.dataset.i));
+  const intro={0:'Прочитай предложение и определи его тип.',1:'Союз выделен. Определи, к какой группе он относится.',2:'Знаки препинания убраны. Реши, нужна ли запятая на месте «?».',3:''}[i];
+  const box=$('#lvlBox');box.innerHTML=(intro?`<p class="src">${intro}</p>`:'')+'<div></div>';
+  LEVELS[i].run(box.lastElementChild);
+  if(!noScroll) $('#lvlTabs').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- Final test ---------- */
+const TOPICS={def:['Определение и признаки ССП','s1'],conj:['Виды сочинительных союзов','s2'],alg:['Грамматические основы и алгоритм','s3'],pun:['Пунктуация: основное правило','s4'],pex:['Пунктуация: когда запятая не ставится','s4'],odn:['ССП и простое предложение с однородными членами','s5'],oth:['ССП, СПП и БСП','s6']};
+const TEST=[
+ {tag:'def',q:'Какое из предложений является сложносочинённым?',o:['Дети играли во дворе и громко смеялись.','Дети играли во дворе, а взрослые сидели на скамейке.','Дети играли во дворе, пока взрослые сидели на скамейке.','Дети, игравшие во дворе, громко смеялись.'],a:1,ex:'Две основы (дети играли; взрослые сидели) + сочинительный союз «а». Вариант 1 — простое с однородными сказуемыми, вариант 3 — СПП (союз «пока»), вариант 4 — простое с причастным оборотом.'},
+ {tag:'conj',q:'Какой из союзов является противительным?',o:['либо','зато','ни…ни','то…то'],a:1,ex:'«Зато» — противительный. «Либо», «то…то» — разделительные, «ни…ни» — соединительный.'},
+ {tag:'conj',q:'В каком значении употреблён «да»: <i>Хотелось бы погулять, да на улице льёт дождь.</i>',o:['В значении «и», соединительный союз','В значении «но», противительный союз','Это частица'],a:1,ex:'Замена: «хотелось бы погулять, но на улице льёт дождь». Значит, противительный союз.'},
+ {tag:'alg',q:'Сколько грамматических основ в предложении: <i>Над рекой поднимался густой туман, и прибрежные кусты едва виднелись.</i>',o:['Одна','Две','Три'],a:1,ex:'Туман поднимался; кусты виднелись. Две основы.'},
+ {tag:'odn',q:'Определите тип предложения: <i>Мама вернулась с работы и сразу начала готовить ужин.</i>',o:['ССП','Простое с однородными сказуемыми','СПП','БСП'],a:1,ex:'Одна основа: мама вернулась и начала готовить. Подлежащее у сказуемых общее.'},
+ {tag:'oth',q:'Определите тип предложения: <i>Мы вышли из дома, когда уже стемнело.</i>',o:['ССП','СПП','БСП','Простое'],a:1,ex:'Две основы, подчинительный союз «когда». Вышли (когда?) когда стемнело. Это СПП.'},
+ {tag:'pun',q:'Нужна ли запятая перед «а»: <i>Сегодня мы пишем контрольную а завтра класс поедет на экскурсию.</i>',o:['Нужна','Не нужна'],a:0,ex:'Две основы (мы пишем; класс поедет), противительный союз «а». Запятая обязательна.'},
+ {tag:'pex',q:'Нужна ли запятая перед «и»: <i>На рассвете туман рассеялся и выглянуло солнце.</i>',o:['Нужна','Не нужна'],a:1,ex:'«На рассвете» — общий второстепенный член для обеих частей (на рассвете рассеялся, на рассвете выглянуло). При одиночном «и» запятая не ставится.'},
+ {tag:'pex',q:'Нужна ли запятая перед «и»: <i>Кто написал это письмо и почему оно пришло без подписи?</i>',o:['Нужна','Не нужна'],a:1,ex:'Обе части вопросительные (кто написал; оно пришло). Запятая перед соединительным союзом не ставится.'},
+ {tag:'pex',multi:true,q:'Отметьте <b>все</b> предложения, в которых перед «и» нужна запятая (знаки убраны).',o:['Подул ветер и зашумели деревья.','Девочка взяла книгу и села у окна.','Вечером начался снегопад и к утру все дорожки замело.','Когда начался урок в классе стало тихо и все открыли тетради.'],a:[0,2],ex:'1) ССП без общего элемента, запятая нужна. 2) Однородные сказуемые, запятая не нужна. 3) «Вечером» относится только к первой части, у второй своё «к утру», запятая нужна. 4) Общее придаточное «когда начался урок», между частями запятой нет (запятая только после придаточного).'},
+ {tag:'pex',q:'Ученик написал: «В предложении <i>Утром было пасмурно, но к обеду выглянуло солнце</i> запятая не нужна, потому что “утром” — общий второстепенный член». Прав ли он?',o:['Прав','Не прав: «утром» относится только к первой части, а при противительном союзе «но» правило об общем члене вообще не действует','Не прав: запятая нужна только потому, что предложение длинное'],a:1,ex:'Правило об общем элементе касается только одиночных и, да (= и), или, либо. Кроме того, «утром» по смыслу не относится ко второй части.'},
+ {tag:'oth',q:'Какое предложение соответствует схеме <b>[ ], но [ ]</b>?',o:['Я хотел позвонить, но забыл номер.','Я хотел позвонить, но телефон разрядился.','Я позвоню, если телефон зарядится.','Я не позвонил: телефон разрядился.'],a:1,ex:'Две равноправные части (я хотел позвонить; телефон разрядился), союз «но». Вариант 1 — простое (однородные сказуемые), 3 — СПП, 4 — БСП.'}
+];
+let tState=null,tTimer=null;
+function gradeOf(n){return n>=11?5:n>=9?4:n>=6?3:2}
+const CRIT='«5» — 11–12 верных ответов; «4» — 9–10; «3» — 6–8; «2» — 0–5. Каждое задание — 1 балл. Задание с выбором нескольких ответов засчитывается, только если отмечены все верные варианты и нет лишних.';
+function testIntro(){
+  clearInterval(tTimer);
+  $('#testBox').innerHTML=`<div class="card">
+   <p><b>12 заданий</b> разного типа, сложность постепенно растёт. Ответы и объяснения появятся только после завершения теста.</p>
+   <p class="src"><b>Критерии оценки:</b> ${CRIT}</p>
+   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0">
+     <label class="switch"><input type="checkbox" id="tOn" checked> Таймер</label>
+     <label>Время: <select id="tMin"><option>10</option><option selected>15</option><option>20</option><option>30</option></select> мин</label>
+   </div>
+   <button class="btn" id="tStart">Начать контрольную</button></div>`;
+  $('#tOn').onchange=e=>$('#tMin').disabled=!e.target.checked;
+  $('#tStart').onclick=startTest;
+}
+function startTest(){
+  const on=$('#tOn').checked,min=+$('#tMin').value;
+  tState={ans:TEST.map(q=>q.multi?new Set():null),left:on?min*60:null,startedAt:Date.now()};
+  $('#testBox').innerHTML=`<div class="scorebar"><span>Отвечено: <b id="tCnt">0</b> / ${TEST.length}</span>${on?`<span class="pill">⏱ <span class="timer" id="tClock"></span></span>`:'<span class="pill">Без таймера</span>'}<button class="btn" id="tFinish">Завершить</button></div>`+
+   TEST.map((q,i)=>`<div class="qcard" data-q="${i}"><div class="qnum">Задание ${i+1}${q.multi?' · несколько ответов':''}</div><div style="margin:4px 0 2px">${q.q}</div>
+    <div class="opts col">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${q.multi?'☐ ':''}${o}</button>`).join('')}</div></div>`).join('')+
+   `<div style="margin-top:14px"><button class="btn" id="tFinish2">Завершить и узнать результат</button></div>`;
+  $$('#testBox .qcard').forEach(card=>{
+    const i=+card.dataset.q,q=TEST[i];
+    $$('.opt',card).forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j;
+      if(q.multi){const s=tState.ans[i];s.has(j)?s.delete(j):s.add(j);b.classList.toggle('sel');b.textContent=(s.has(j)?'☑ ':'☐ ')+q.o[j]}
+      else{tState.ans[i]=j;$$('.opt',card).forEach(x=>x.classList.toggle('sel',x===b))}
+      $('#tCnt').textContent=tState.ans.filter(a=>a!==null&&!(a instanceof Set&&a.size===0)).length;
+    });
+  });
+  let warned=false;
+  const fin=function(){
+    const un=tState.ans.filter(a=>a===null||(a instanceof Set&&a.size===0)).length;
+    if(un&&!warned){warned=true;['#tFinish','#tFinish2'].forEach(s=>$(s).textContent=`Без ответа: ${un}. Всё равно завершить?`);return}
+    finishTest();
+  };
+  $('#tFinish').onclick=fin;$('#tFinish2').onclick=fin;
+  if(on){const tick=()=>{const m=Math.floor(tState.left/60),s=tState.left%60;$('#tClock').textContent=`${m}:${String(s).padStart(2,'0')}`;if(tState.left<=0){clearInterval(tTimer);finishTest(true);return}tState.left--};tick();tTimer=setInterval(tick,1000)}
+}
+function finishTest(timeUp){
+  clearInterval(tTimer);
+  let ok=0;const wrong=[];
+  TEST.forEach((q,i)=>{const a=tState.ans[i];let r;
+    if(q.multi) r=a.size===q.a.length&&q.a.every(x=>a.has(x)); else r=a===q.a;
+    if(r)ok++;else wrong.push(i)});
+  const g=gradeOf(ok);const tags=[...new Set(wrong.map(i=>TEST[i].tag))];
+  const spent=Math.round((Date.now()-tState.startedAt)/1000);
+  const best=store.get('ssp-best',null);if(best===null||ok>best)store.set('ssp-best',ok);
+  const col={5:'var(--ok)',4:'var(--soed)',3:'var(--warn)',2:'var(--bad)'}[g];
+  let h=(timeUp?'<div class="warn"><b>⏱ Время вышло</b>Контрольная завершена автоматически. Задания без ответа засчитаны как ошибки.</div>':'')+`<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+    <div class="grade" style="color:${col}">«${g}»</div>
+    <div><b>Верно: ${ok} из ${TEST.length}</b><br><span class="src">Время: ${Math.floor(spent/60)} мин ${spent%60} с · лучший результат: ${Math.max(ok,best??0)} из ${TEST.length}</span><br><span class="src">${CRIT}</span></div></div>`;
+  if(tags.length) h+=`<div class="warn"><b>Что повторить</b>${tags.map(t=>`<a href="#/${TOPICS[t][1]}">${TOPICS[t][0]}</a>`).join(' · ')}</div>`;
+  else h+=`<div class="note"><b>Отлично!</b>Ошибок нет. Перед контрольной просмотри шпаргалку.</div>`;
+  h+='<h3>Разбор заданий</h3>';
+  TEST.forEach((q,i)=>{
+    const a=tState.ans[i],isW=wrong.includes(i);
+    const yours=q.multi?(a.size?[...a].sort().map(j=>q.o[j]).join('; '):'нет ответа'):(a===null?'нет ответа':q.o[a]);
+    const right=q.multi?q.a.map(j=>q.o[j]).join('; '):q.o[q.a];
+    h+=`<div class="qcard"><div class="qnum">Задание ${i+1} · ${isW?'<span style="color:var(--bad)">ошибка</span>':'<span style="color:var(--ok)">верно</span>'}</div><div>${q.q}</div>
+     <div class="fb on ${isW?'bad':'good'}">${isW?`Твой ответ: <b>${yours}</b><br>`:''}Правильный ответ: <b>${right}</b><br>${q.ex}</div></div>`;
+  });
+  h+=`<div class="opts"><button class="btn" id="tAgain">↺ Пройти заново</button></div>`;
+  $('#testBox').innerHTML=h;$('#tAgain').onclick=testIntro;
+  $('#testBox').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- init ---------- */
+buildNav();setLevel(0,true);testIntro();
+show(route()||'s0');
+window.scrollTo({top:0});
+</script>
+</body>
+</html>
