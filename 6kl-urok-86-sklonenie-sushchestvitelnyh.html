@@ -66,7 +66,7 @@ input.txt:focus{border-color:var(--blue)}
 .bucket.over{border-color:var(--blue);background:#1c2d36}
 .bucket h3{font-size:14px;margin-bottom:8px;text-align:center}
 .bucket .w{display:block;margin:6px 0;text-align:center;font-size:16px;padding:8px 6px}
-.pool{min-height:60px;background:var(--c1);border:2px dashed #3a3a48;border-radius:16px;padding:8px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:60px;background:var(--c1);border:2px dashed #3a3a48;border-radius:16px;padding:8px}
 .ghost{position:fixed;z-index:100;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) scale(1.06);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .bubble{position:relative;background:#fff;color:#1E2040;border-radius:16px;padding:12px 14px;font-weight:600;margin:6px 0 4px}
 .pk{display:flex;align-items:flex-end;gap:12px}.pk img{height:96px;flex:none}
@@ -92,7 +92,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
 .stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
 .stat div{background:var(--c2);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-family:Unbounded,sans-serif;font-size:24px;color:var(--lime)}
 .kbd{font-size:13px;color:var(--mut);margin-top:6px}
-@media (max-width:520px){.buckets{grid-template-columns:1fr}.bucket{min-height:80px}.sent{font-size:18px}}
+@media (max-width:520px){.buckets{grid-template-columns:1fr}.bucket{min-height:80px}.bucket .bin{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.bucket .w{display:inline-block;margin:0}.sent{font-size:18px}}
 @media (min-width:700px){.peng{height:190px}}
 </style>
 </head>
