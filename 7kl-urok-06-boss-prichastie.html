@@ -100,6 +100,10 @@ textarea.res{width:100%;min-height:180px;background:var(--card2);color:var(--tex
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}.sheet{transition:none}}
 @media (min-width:700px){.q{font-size:20px}.hero h1{font-size:29px}}
+.who{border:0;margin:14px 0;padding:14px 16px;min-width:0;background:var(--card);border-radius:var(--r);text-align:left}
+.who .t{font-weight:700;font-size:15px;margin-bottom:10px}
+.who label{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:14px;background:var(--card2);font-weight:600;font-size:16px;cursor:pointer}
+.who input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--lime)}
 .nojs{max-width:560px;margin:40px auto;padding:20px;background:#1B1B24;border-radius:18px;color:#F6F5F0;font-family:Onest,sans-serif}
 </style>
 </head>
@@ -144,11 +148,17 @@ function topbar(){var l=LV[S.lvl],n=l.tasks.length,f=S.first[S.lvl]||{},sc=S.sec
   return '<div class="top"><div class="topr"><div class="lvl" style="color:'+l.color+'">Ур. '+(S.lvl+1)+' · '+esc(l.short)+'</div><div class="score">★ '+S.score+'</div><button class="help" id="help" aria-label="Теория">?</button></div><div class="segs">'+segs+'</div><div class="phase">Задание '+(S.pos+1)+' из '+n+(S.tr?' · вторая попытка':'')+'</div></div>';}
 function bindHelp(){var b=document.getElementById('help');if(b)b.onclick=openCheat;}
 function render(){hideSheet();var s=S.screen;if(s==='start')return renderStart();if(s==='intro')return renderIntro();if(s==='task')return renderTask();if(s==='levelEnd')return renderLevelEnd();if(s==='final')return renderFinal();}
+// ---------- кто выполняет: Ученик / Ученица (подставляется в отчёт) ----------
+var WHO_KEY='7kl-who',WHO='m';
+try{if(localStorage.getItem(WHO_KEY)==='f')WHO='f';}catch(e){}
+function byWho(m,f){return WHO==='f'?f:m;}
+function whoHtml(){return '<div class="who" role="radiogroup" aria-labelledby="whoT"><div class="t" id="whoT">Кто выполняет задание?</div><div class="row"><label><input type="radio" name="who" value="m"'+byWho(' checked','')+'>Ученик</label><label><input type="radio" name="who" value="f"'+byWho('',' checked')+'>Ученица</label></div></div>';}
+function bindWho(){$$('input[name="who"]').forEach(function(r){r.onchange=function(){if(!r.checked)return;WHO=r.value==='f'?'f':'m';try{localStorage.setItem(WHO_KEY,WHO);}catch(e){}};});}
 function renderStart(){var saved=S.started;
-  h('<div class="hero">'+CAPA.cool+'<div class="chip l" style="display:inline-block;margin-top:8px">'+esc(META.badge)+'</div><h1>'+META.heroTitle+'</h1><p class="small">'+esc(META.sub)+'</p><div class="chips" style="justify-content:center"><span class="chip b">4 уровня</span><span class="chip p">финальный босс</span><span class="chip o">2 попытки на задание</span></div></div>'+
+  h('<div class="hero">'+CAPA.cool+'<div class="chip l" style="display:inline-block;margin-top:8px">'+esc(META.badge)+'</div><h1>'+META.heroTitle+'</h1><p class="small">'+esc(META.sub)+'</p><div class="chips" style="justify-content:center"><span class="chip b">4 уровня</span><span class="chip p">финальный босс</span><span class="chip o">2 попытки на задание</span></div></div>'+whoHtml()+
   '<h2 style="font-size:16px;margin:18px 0 4px">Теория: конспект Капы</h2><p class="small" style="margin:0 0 6px">Открой блоки и прочитай перед заданиями. Конспект всегда под кнопкой «?».</p>'+theoryHtml(true)+'<div class="gapv"></div>'+
   (saved?'<button class="btn" id="cont">Продолжить с места остановки</button><div class="gapv"></div><button class="btn ghost" id="restart">Начать заново</button>':'<button class="btn" id="go">Поехали!</button>'));
-  var g=$('#go');if(g)g.onclick=function(){S.started=true;startLevel(0);};
+  bindWho();var g=$('#go');if(g)g.onclick=function(){S.started=true;startLevel(0);};
   var c=$('#cont');if(c)c.onclick=function(){S.screen=S.resume||'intro';render();};
   var r=$('#restart');if(r)r.onclick=function(){var nm=S.name;clearSave();S=fresh();S.name=nm;S.started=true;startLevel(0);};}
 function startLevel(l){S.lvl=l;S.pos=0;S.tr=0;S.first[l]={};S.second[l]={};S.answered=false;S.last=null;S.screen='intro';save();render();}
@@ -203,7 +213,7 @@ function showResult(ok,restored){var t=cur.t;paint();
 function hideSheet(){sheet.className='sheet';}
 function next(){S.answered=false;S.last=null;S.tr=0;S.pos++;if(S.pos>=LV[S.lvl].tasks.length)S.screen='levelEnd';save();render();}
 function mistakes(){var r=[];LV.forEach(function(l,i){var f=S.first[i]||{},s=S.second[i]||{};l.tasks.forEach(function(t,ti){if(f[ti]===false)r.push({t:t,lvl:i,fixed:s[ti]===true});});});return r;}
-function resultText(){var d=new Date();var lines=['Тренажёр «'+META.title+'» ('+META.lesson+')','Ученица: '+(S.name||'—'),'Дата: '+d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),'Очки: '+S.score+' из '+maxScore()];
+function resultText(){var d=new Date();var lines=['Тренажёр «'+META.title+'» ('+META.lesson+')',byWho('Ученик выполнил','Ученица выполнила')+' задания тренажёра.','Имя: '+(S.name||'—'),'Дата: '+d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),'Очки: '+S.score+' из '+maxScore()];
   LV.forEach(function(l,i){lines.push('Уровень '+(i+1)+' «'+l.name+'»: с первой попытки '+okCount(i)+' из '+l.tasks.length+', звёзды '+starsFor(i)+' из 3');});
   var m=mistakes();lines.push(m.length?'Ошибки с первой попытки ('+m.length+'):':'Ошибок с первой попытки нет!');
   m.forEach(function(x,i){lines.push((i+1)+'. [ур. '+(x.lvl+1)+'] '+taskTitle(x.t)+' → верно: '+answerText(x.t)+(x.fixed?' (исправлено со второй попытки)':' (и со второй — ошибка)'));});
